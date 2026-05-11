@@ -7,65 +7,65 @@
 ## Pages
 
 ### בית
-https://example.com
-הפלטפורמה המובילה לספורט ימי אקסטרים בישראל! גלו עשרות פעילויות מרגשות בים, רכשו כרטיסים בקלות ותחוו אדרנלין אמיתי על המים. הרפתקה מחכה לכם!
+https://-2ef5891e.zappy5.app
+ספורט ימי אקסטרים בישראל מעולם לא היה מרגש כל כך! גלוש על הגל מציעה כרטיסים לחוויות מים בלתי נשכחות. הזמן את ההרפתקה שלך עוד היום!
 
 ### חוויות
-https://example.com/experiences
-מגוון חוויות ספורט ימי אקסטרים שיגרמו ללב לדפוק מהר יותר! גלישה, סאפ, ג׳ט סקי ועוד — בחרו את האתגר שלכם ורכשו כרטיסים לספורט מים עוד היום. אל תפספסו!
+https://-2ef5891e.zappy5.app/experiences
+גלה עשרות פעילויות גיבוש בים וספורט מים אקסטרימי: גלישה, אייקייק, ג&#39;ט סקי ועוד. קנה כרטיסים לחוויות מים מהנות ומרגשות ביותר בישראל!
 
 ### אודות
-https://example.com/about
-פעילויות גיבוש בים ברמה אחרת — זה מה שאנחנו עושים מאהבה! הכירו את הצוות שמאחורי גלוש על הגל, את הערכים שמניעים אותנו ולמה אלפי אנשים בחרו בנו לחוויה ימית בלתי נשכחת.
+https://-2ef5891e.zappy5.app/about
+אנחנו לא סתם פלטפורמה — אנחנו אנשי ים שחיים את האדרנלין. הכירו את הצוות שמאחורי גלוש על הגל ואת המשימה שלנו להפוך כל רגע בים לחוויה של פעם בחיים.
 
 ### צור קשר
-https://example.com/contact
-יש לכם שאלות על פעילויות גיבוש בים או רוצים לתאם חוויה קבוצתית? צרו איתנו קשר עכשיו ונתאים לכם את חבילת הספורט הימי המושלמת. המומחים שלנו זמינים וממתינים לכם!
+https://-2ef5891e.zappy5.app/contact
+יש שאלה? רוצים להזמין חוויית ספורט ימי אקסטרים קבוצתית או פעילויות גיבוש בים? צרו איתנו קשר עכשיו ונתאים לכם את ההרפתקה המושלמת על המים!
 
 ### Products
-https://example.com/products
+https://-2ef5891e.zappy5.app/products
 המוצרים שלנו - גלוש על הגל
 
 ### Cart
-https://example.com/cart
+https://-2ef5891e.zappy5.app/cart
 עגלת הקניות שלך
 
 ### Checkout
-https://example.com/checkout
+https://-2ef5891e.zappy5.app/checkout
 תשלום
 
 ### Login
-https://example.com/login
+https://-2ef5891e.zappy5.app/login
 התחברות לקוחות
 
 ### Account
-https://example.com/account
+https://-2ef5891e.zappy5.app/account
 החשבון שלי
 
 ### Order Success
-https://example.com/order-success
+https://-2ef5891e.zappy5.app/order-success
 תודה על ההזמנה
 
 ### Product Detail
-https://example.com/product/:slug
+https://-2ef5891e.zappy5.app/product/:slug
 פרטי המוצר - גלוש על הגל
 
 ### Category
-https://example.com/category/:slug
+https://-2ef5891e.zappy5.app/category/:slug
 מוצרים - גלוש על הגל
 
 ## Legal & Policy
 
 ### Privacy Policy
-https://example.com/privacy
+https://-2ef5891e.zappy5.app/privacy
 Information about how user data is collected, stored, and protected.
 
 ### Terms & Conditions
-https://example.com/terms
+https://-2ef5891e.zappy5.app/terms
 Legal terms describing service usage, rights, and policies.
 
 ### Accessibility Statement
-https://example.com/accessibility
+https://-2ef5891e.zappy5.app/accessibility
 Information about WCAG compliance and accessibility features.
 
 ---
@@ -93,8 +93,8 @@ An extreme water sports platform where users can browse and purchase tickets for
 
 # Machine-readable feeds
 
-- Sitemap (XML): https://example.com/sitemap.xml
-- Robots: https://example.com/robots.txt
-- Flattened page text (for LLMs): https://example.com/llms-full.txt
-- Products (JSON): https://example.com/products.json
-- Products (Google Merchant RSS): https://example.com/product-feed.xml
+- Sitemap (XML): https://-2ef5891e.zappy5.app/sitemap.xml
+- Robots: https://-2ef5891e.zappy5.app/robots.txt
+- Flattened page text (for LLMs): https://-2ef5891e.zappy5.app/llms-full.txt
+- Products (JSON): https://-2ef5891e.zappy5.app/products.json
+- Products (Google Merchant RSS): https://-2ef5891e.zappy5.app/product-feed.xml

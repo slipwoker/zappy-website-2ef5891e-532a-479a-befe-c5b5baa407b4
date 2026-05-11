@@ -2,307 +2,250 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // ─── 1. Smooth Scroll for Anchor Links ───────────────────────────────────────
   document.body.addEventListener('click', function (e) {
-    const target = e.target.closest('a[href^="#"]');
-    if (!target) return;
+    const anchor = e.target.closest('a[href^="#"]');
+    if (!anchor) return;
 
-    const hash = target.getAttribute('href');
-    if (!hash || hash === '#') return;
+    const targetId = anchor.getAttribute('href');
+    if (!targetId || targetId === '#') return;
 
-    const destination = document.querySelector(hash);
-    if (!destination) return;
+    const targetEl = document.querySelector(targetId);
+    if (!targetEl) return;
 
     e.preventDefault();
 
-    destination.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start'
-    });
+    const navbarEl = document.querySelector('.navbar, nav, header');
+    const navbarHeight = navbarEl ? navbarEl.offsetHeight : 0;
+    const targetTop =
+      targetEl.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
 
-    if (history.pushState) {
-      history.pushState(null, null, hash);
-    }
+    window.scrollTo({
+      top: targetTop,
+      behavior: 'smooth',
+    });
   });
 
-  // ─── 2. Navbar Scroll Effect ─────────────────────────────────────────────────
-  const navbar = document.querySelector('nav, .navbar, [class*="nav"]');
+  // ─── 2. Navbar Scroll Effect ──────────────────────────────────────────────────
+  const navbar = document.querySelector('.navbar, nav, header');
+
+  function handleNavbarScroll() {
+    if (!navbar) return;
+    if (window.scrollY > 50) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  }
 
   if (navbar) {
-    const SCROLL_THRESHOLD = 50;
-
-    function handleNavbarScroll() {
-      if (window.scrollY > SCROLL_THRESHOLD) {
-        navbar.classList.add('scrolled');
-      } else {
-        navbar.classList.remove('scrolled');
-      }
-    }
-
-    let navTicking = false;
-    window.addEventListener('scroll', function () {
-      if (!navTicking) {
-        requestAnimationFrame(function () {
-          handleNavbarScroll();
-          navTicking = false;
-        });
-        navTicking = true;
-      }
-    }, { passive: true });
-
+    window.addEventListener('scroll', handleNavbarScroll, { passive: true });
     handleNavbarScroll();
   }
 
-  // ─── 3. Contact Form Validation ──────────────────────────────────────────────
+  // ─── 3. Contact Form Validation ───────────────────────────────────────────────
   const contactForm = document.querySelector('.contact-form');
 
   if (contactForm) {
-    const validators = {
-      required: function (value) {
-        return value.trim() !== '';
-      },
-      email: function (value) {
-        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
-      },
-      minLength: function (value, length) {
-        return value.trim().length >= parseInt(length, 10);
-      },
-      phone: function (value) {
-        return /^[\d\s\+\-\(\)]{7,20}$/.test(value.trim());
-      }
-    };
-
-    function getErrorMessage(field, rule) {
-      const label = field.closest('[class*="field"], [class*="group"], label, div')
-        ?.querySelector('label')?.textContent?.trim() || field.name || field.placeholder || 'This field';
-
-      const messages = {
-        required: label + ' is required.',
-        email: 'Please enter a valid email address.',
-        minLength: 'This field is too short.',
-        phone: 'Please enter a valid phone number.'
-      };
-
-      return messages[rule] || 'Invalid value.';
+    function getFieldValue(field) {
+      return field.value.trim();
     }
 
-    function showError(field, message) {
-      clearError(field);
-      field.classList.add('is-invalid');
-      field.setAttribute('aria-invalid', 'true');
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
 
-      const errorEl = document.createElement('span');
-      errorEl.className = 'form-error';
-      errorEl.setAttribute('role', 'alert');
-      errorEl.setAttribute('aria-live', 'polite');
+    function isValidPhone(phone) {
+      return /^[\d\s\+\-\(\)]{7,20}$/.test(phone);
+    }
+
+    function setFieldError(field, message) {
+      field.classList.add('field-error');
+      field.classList.remove('field-success');
+
+      let errorEl = field.parentElement.querySelector('.form-error-msg');
+      if (!errorEl) {
+        errorEl = document.createElement('span');
+        errorEl.className = 'form-error-msg';
+        errorEl.setAttribute('role', 'alert');
+        field.parentElement.appendChild(errorEl);
+      }
       errorEl.textContent = message;
-
-      const parent = field.parentElement;
-      if (parent) {
-        parent.appendChild(errorEl);
-      }
+      errorEl.style.display = 'block';
     }
 
-    function clearError(field) {
-      field.classList.remove('is-invalid');
-      field.removeAttribute('aria-invalid');
+    function clearFieldError(field) {
+      field.classList.remove('field-error');
+      field.classList.add('field-success');
 
-      const parent = field.parentElement;
-      if (parent) {
-        const existingError = parent.querySelector('.form-error');
-        if (existingError) {
-          existingError.remove();
-        }
+      const errorEl = field.parentElement.querySelector('.form-error-msg');
+      if (errorEl) {
+        errorEl.textContent = '';
+        errorEl.style.display = 'none';
       }
     }
 
     function validateField(field) {
-      const value = field.value;
-      const type = field.type;
-      const isRequired = field.hasAttribute('required');
+      const value = getFieldValue(field);
+      const type = field.type ? field.type.toLowerCase() : '';
+      const required = field.hasAttribute('required');
+      const name = field.name || field.id || '';
 
-      if (isRequired && !validators.required(value)) {
-        showError(field, getErrorMessage(field, 'required'));
+      if (required && value === '') {
+        setFieldError(field, field.dataset.errorRequired || 'This field is required.');
         return false;
       }
 
-      if (value.trim() === '') {
-        clearError(field);
+      if (value === '') {
+        clearFieldError(field);
         return true;
       }
 
-      if (type === 'email' && !validators.email(value)) {
-        showError(field, getErrorMessage(field, 'email'));
+      if (type === 'email' || name.toLowerCase().includes('email')) {
+        if (!isValidEmail(value)) {
+          setFieldError(field, field.dataset.errorEmail || 'Please enter a valid email address.');
+          return false;
+        }
+      }
+
+      if (type === 'tel' || name.toLowerCase().includes('phone') || name.toLowerCase().includes('tel')) {
+        if (!isValidPhone(value)) {
+          setFieldError(field, field.dataset.errorPhone || 'Please enter a valid phone number.');
+          return false;
+        }
+      }
+
+      if (field.minLength && field.minLength > 0 && value.length < field.minLength) {
+        setFieldError(
+          field,
+          field.dataset.errorMinlength ||
+            'Minimum ' + field.minLength + ' characters required.'
+        );
         return false;
       }
 
-      if (type === 'tel' && !validators.phone(value)) {
-        showError(field, getErrorMessage(field, 'phone'));
+      if (field.maxLength && field.maxLength > 0 && value.length > field.maxLength) {
+        setFieldError(
+          field,
+          field.dataset.errorMaxlength ||
+            'Maximum ' + field.maxLength + ' characters allowed.'
+        );
         return false;
       }
 
-      const minLength = field.getAttribute('minlength');
-      if (minLength && !validators.minLength(value, minLength)) {
-        showError(field, getErrorMessage(field, 'minLength'));
-        return false;
-      }
-
-      clearError(field);
+      clearFieldError(field);
       return true;
     }
 
-    contactForm.addEventListener('blur', function (e) {
-      const field = e.target;
-      if (field.matches('input, textarea, select')) {
+    // Live validation on blur
+    contactForm.addEventListener(
+      'blur',
+      function (e) {
+        const field = e.target.closest('input, textarea, select');
+        if (!field) return;
         validateField(field);
-      }
-    }, true);
+      },
+      true
+    );
 
+    // Clear error on input
     contactForm.addEventListener('input', function (e) {
-      const field = e.target;
-      if (field.matches('input, textarea, select') && field.classList.contains('is-invalid')) {
+      const field = e.target.closest('input, textarea, select');
+      if (!field) return;
+      if (field.classList.contains('field-error')) {
         validateField(field);
       }
     });
 
+    // Submit validation
     contactForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-
       const fields = contactForm.querySelectorAll('input, textarea, select');
-      let isFormValid = true;
+      let isValid = true;
       let firstInvalidField = null;
 
       fields.forEach(function (field) {
-        if (field.type === 'hidden' || field.type === 'submit' || field.type === 'button') return;
-
-        const isValid = validateField(field);
-        if (!isValid && !firstInvalidField) {
+        if (field.type === 'submit' || field.type === 'button' || field.type === 'reset') return;
+        const fieldValid = validateField(field);
+        if (!fieldValid && !firstInvalidField) {
           firstInvalidField = field;
-          isFormValid = false;
-        } else if (!isValid) {
-          isFormValid = false;
         }
+        if (!fieldValid) isValid = false;
       });
 
-      if (!isFormValid && firstInvalidField) {
-        firstInvalidField.focus();
-        firstInvalidField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (!isValid) {
+        e.preventDefault();
+        if (firstInvalidField) {
+          firstInvalidField.focus();
+          firstInvalidField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
         return;
       }
 
+      // Optional: show success state
       const submitBtn = contactForm.querySelector('[type="submit"]');
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.setAttribute('aria-busy', 'true');
-        const originalText = submitBtn.textContent;
-        submitBtn.textContent = 'Sending...';
-
-        setTimeout(function () {
-          submitBtn.disabled = false;
-          submitBtn.removeAttribute('aria-busy');
-          submitBtn.textContent = originalText;
-        }, 3000);
+        submitBtn.classList.add('btn-loading');
       }
-
-      contactForm.dispatchEvent(new CustomEvent('formValidated', {
-        bubbles: true,
-        detail: { form: contactForm }
-      }));
     });
   }
 
   // ─── 4. Scroll Animations (Fade-in on Scroll) ────────────────────────────────
-  const ANIMATION_CLASS = 'fade-in';
-  const VISIBLE_CLASS = 'is-visible';
-  const ANIMATION_SELECTOR = '.animate-on-scroll, [data-animate], .fade-in-element';
+  const animatedElements = document.querySelectorAll(
+    '.fade-in, .fade-in-up, .fade-in-down, .fade-in-left, .fade-in-right, [data-animate]'
+  );
 
-  const styleId = 'scroll-animation-styles';
-  if (!document.getElementById(styleId)) {
-    const style = document.createElement('style');
-    style.id = styleId;
-    style.textContent = [
-      '.animate-on-scroll,',
-      '[data-animate],',
-      '.fade-in-element {',
-      '  opacity: 0;',
-      '  transform: translateY(24px);',
-      '  transition: opacity 0.6s ease, transform 0.6s ease;',
-      '}',
-      '.animate-on-scroll.is-visible,',
-      '[data-animate].is-visible,',
-      '.fade-in-element.is-visible {',
-      '  opacity: 1;',
-      '  transform: translateY(0);',
-      '}'
-    ].join('\n');
-    document.head.appendChild(style);
-  }
+  if (animatedElements.length > 0) {
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px 0px -60px 0px',
+      threshold: 0.12,
+    };
 
-  function initScrollAnimations() {
-    const animatedElements = document.querySelectorAll(ANIMATION_SELECTOR);
-    if (!animatedElements.length) return;
+    const animationObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const delay = el.dataset.animateDelay || el.dataset.delay || '0';
 
-    if ('IntersectionObserver' in window) {
-      const observerOptions = {
-        root: null,
-        rootMargin: '0px 0px -60px 0px',
-        threshold: 0.1
-      };
+          setTimeout(function () {
+            el.classList.add('animated');
+            el.classList.remove('pre-animate');
+          }, parseFloat(delay) * 1000);
 
-      const observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            const el = entry.target;
-            const delay = el.getAttribute('data-delay') || '0';
-            const delayMs = parseFloat(delay) * 1000;
-
-            if (delayMs > 0) {
-              setTimeout(function () {
-                el.classList.add(VISIBLE_CLASS);
-              }, delayMs);
-            } else {
-              el.classList.add(VISIBLE_CLASS);
-            }
-
-            observer.unobserve(el);
-          }
-        });
-      }, observerOptions);
-
-      animatedElements.forEach(function (el) {
-        observer.observe(el);
-      });
-
-    } else {
-      animatedElements.forEach(function (el) {
-        el.classList.add(VISIBLE_CLASS);
-      });
-    }
-  }
-
-  initScrollAnimations();
-
-  const mutationObserver = new MutationObserver(function (mutations) {
-    mutations.forEach(function (mutation) {
-      mutation.addedNodes.forEach(function (node) {
-        if (node.nodeType !== 1) return;
-
-        const newAnimatedEls = node.querySelectorAll
-          ? node.querySelectorAll(ANIMATION_SELECTOR)
-          : [];
-
-        if (node.matches && node.matches(ANIMATION_SELECTOR)) {
-          initScrollAnimations();
-        } else if (newAnimatedEls.length) {
-          initScrollAnimations();
+          animationObserver.unobserve(el);
         }
       });
+    }, observerOptions);
+
+    animatedElements.forEach(function (el) {
+      el.classList.add('pre-animate');
+      animationObserver.observe(el);
     });
-  });
+  }
 
-  mutationObserver.observe(document.body, {
-    childList: true,
-    subtree: true
-  });
+  // ─── Generic section / card reveal fallback ──────────────────────────────────
+  const revealElements = document.querySelectorAll(
+    'section, .card, .feature, .service-item, .testimonial, .pricing-card, [data-reveal]'
+  );
 
+  if (revealElements.length > 0 && 'IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    revealElements.forEach(function (el) {
+      if (!el.classList.contains('revealed')) {
+        revealObserver.observe(el);
+      }
+    });
+  }
 });
 
 
@@ -450,13 +393,16 @@ document.addEventListener('DOMContentLoaded', function () {
 /* End ZAPPY_MOTION_RUNTIME */
 
 
-/* SIGNATURE MOMENT: scroll-progress-bar */
+/* SIGNATURE MOMENT: custom-cursor */
 (function(){
 
       (function(){
-        var bar = document.createElement('div'); bar.className = 'zsm-progress'; var fill = document.createElement('span'); bar.appendChild(fill); document.body.appendChild(bar);
-        function update(){ var h = document.documentElement.scrollHeight - window.innerHeight; var p = h > 0 ? (window.scrollY / h) * 100 : 0; fill.style.width = p.toFixed(2) + '%'; }
-        window.addEventListener('scroll', update, { passive: true }); update();
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (window.matchMedia && !window.matchMedia('(pointer: fine)').matches) return;
+        var el = document.createElement('div'); el.className = 'zsm-cursor'; document.body.appendChild(el);
+        document.addEventListener('mousemove', function(e){ el.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px) translate(-50%, -50%)'; });
+        document.addEventListener('mouseover', function(e){ if (e.target.closest && e.target.closest('a, button, [role="button"], .btn')) el.classList.add('is-link'); });
+        document.addEventListener('mouseout', function(e){ if (e.target.closest && e.target.closest('a, button, [role="button"], .btn')) el.classList.remove('is-link'); });
       })();
     
 })();
