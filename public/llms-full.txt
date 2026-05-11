@@ -2,13 +2,13 @@
 
 An extreme water sports platform where users can browse and purchase tickets for a variety of thrilling aquatic activities. The business revolves around adrenaline-fueled experiences on the water, offering multiple types of extreme sports options. The brand carries an adventurous, energetic vibe centered around ocean and water-based excitement.
 
-Source: https://-2ef5891e.zappy5.app
+Source: https://example.com
 
 ---
 
 ## רכוב על הגל, חווה את האדרנלין — גלוש על הגל
 
-URL: https://-2ef5891e.zappy5.app
+URL: https://example.com
 Description: ספורט ימי אקסטרים בישראל מעולם לא היה מרגש כל כך! גלוש על הגל מציעה כרטיסים לחוויות מים בלתי נשכחות. הזמן את ההרפתקה שלך עוד היום!
 
 רכוב על הגל, חווה את האדרנלין — גלוש על הגל
@@ -716,7 +716,7 @@ SUP
 
 ## צלול לתוך ההרפתקה הגדולה ביותר — גלוש על הגל
 
-URL: https://-2ef5891e.zappy5.app/experiences
+URL: https://example.com/experiences
 Description: גלה עשרות פעילויות גיבוש בים וספורט מים אקסטרימי: גלישה, אייקייק, ג&#39;ט סקי ועוד. קנה כרטיסים לחוויות מים מהנות ומרגשות ביותר בישראל!
 
 צלול לתוך ההרפתקה הגדולה ביותר — גלוש על הגל
@@ -1312,7 +1312,7 @@ Description: גלה עשרות פעילויות גיבוש בים וספורט �
 
 ## הסיפור מאחורי הגל שמניע אותנו — גלוש על הגל
 
-URL: https://-2ef5891e.zappy5.app/about
+URL: https://example.com/about
 Description: אנחנו לא סתם פלטפורמה — אנחנו אנשי ים שחיים את האדרנלין. הכירו את הצוות שמאחורי גלוש על הגל ואת המשימה שלנו להפוך כל רגע בים לחוויה של פעם בחיים.
 
 הסיפור מאחורי הגל שמניע אותנו — גלוש על הגל
@@ -1802,7 +1802,7 @@ Description: אנחנו לא סתם פלטפורמה — אנחנו אנשי י�
 
 ## בואו נצא לים ביחד — צרו קשר עם גלוש על הגל
 
-URL: https://-2ef5891e.zappy5.app/contact
+URL: https://example.com/contact
 Description: יש שאלה? רוצים להזמין חוויית ספורט ימי אקסטרים קבוצתית או פעילויות גיבוש בים? צרו איתנו קשר עכשיו ונתאים לכם את ההרפתקה המושלמת על המים!
 
 בואו נצא לים ביחד — צרו קשר עם גלוש על הגל
@@ -2373,7 +2373,7 @@ Description: יש שאלה? רוצים להזמין חוויית ספורט ימ
 
 ## מוצרים
 
-URL: https://-2ef5891e.zappy5.app/products
+URL: https://example.com/products
 Description: המוצרים שלנו - גלוש על הגל
 
 מוצרים - גלוש על הגל
@@ -2633,7 +2633,7 @@ Description: המוצרים שלנו - גלוש על הגל
 
 ## עגלת קניות
 
-URL: https://-2ef5891e.zappy5.app/cart
+URL: https://example.com/cart
 Description: עגלת הקניות שלך
 
 עגלת קניות - גלוש על הגל
@@ -2869,7 +2869,7 @@ Description: עגלת הקניות שלך
 
 ## תשלום
 
-URL: https://-2ef5891e.zappy5.app/checkout
+URL: https://example.com/checkout
 Description: תשלום
 
 תשלום - גלוש על הגל
@@ -3288,7 +3288,7 @@ Description: תשלום
 
 ## התחברות
 
-URL: https://-2ef5891e.zappy5.app/login
+URL: https://example.com/login
 Description: התחברות לקוחות
 
 התחברות - גלוש על הגל
@@ -3531,7 +3531,7 @@ Description: התחברות לקוחות
 
 ## החשבון שלי
 
-URL: https://-2ef5891e.zappy5.app/account
+URL: https://example.com/account
 Description: החשבון שלי
 
 החשבון שלי - גלוש על הגל
@@ -3929,7 +3929,7 @@ Description: החשבון שלי
 
 ## ההזמנה התקבלה!
 
-URL: https://-2ef5891e.zappy5.app/order-success
+URL: https://example.com/order-success
 Description: תודה על ההזמנה
 
 ההזמנה התקבלה! - גלוש על הגל
@@ -4189,7 +4189,7 @@ Description: תודה על ההזמנה
 
 ## מדיניות החזרות
 
-URL: https://-2ef5891e.zappy5.app/return-policy
+URL: https://example.com/return-policy
 Description: מדיניות החזרת מוצרים - זכויותיכם להחזרה והחלפה בהתאם לחוק
 
 מדיניות החזרות - גלוש על הגל
@@ -4478,7 +4478,7 @@ Description: מדיניות החזרת מוצרים - זכויותיכם להח�
 
 ## פרטי המוצר
 
-URL: https://-2ef5891e.zappy5.app/product/:slug
+URL: https://example.com/product/:slug
 Description: פרטי המוצר - גלוש על הגל
 
 פרטי המוצר - גלוש על הגל
@@ -4716,7 +4716,7 @@ Description: פרטי המוצר - גלוש על הגל
 
 ## מוצרים
 
-URL: https://-2ef5891e.zappy5.app/category/:slug
+URL: https://example.com/category/:slug
 Description: מוצרים - גלוש על הגל
 
 מוצרים - גלוש על הגל
@@ -4978,7 +4978,7 @@ Description: מוצרים - גלוש על הגל
 
 ## מדיניות פרטיות
 
-URL: https://-2ef5891e.zappy5.app/privacy
+URL: https://example.com/privacy
 Description: מדיניות הפרטיות שלנו - כיצד אנו אוספים, משתמשים ומגנים על המידע שלכם
 
 מדיניות פרטיות
@@ -5259,7 +5259,7 @@ Description: מדיניות הפרטיות שלנו - כיצד אנו אוספי
 
 ## הצהרת נגישות
 
-URL: https://-2ef5891e.zappy5.app/accessibility
+URL: https://example.com/accessibility
 Description: הצהרת הנגישות שלנו - מחויבותנו לנגישות דיגיטלית
 
 הצהרת נגישות
@@ -5549,7 +5549,7 @@ Description: הצהרת הנגישות שלנו - מחויבותנו לנגיש�
 
 ## תנאי שימוש
 
-URL: https://-2ef5891e.zappy5.app/terms
+URL: https://example.com/terms
 Description: תנאי השימוש באתר - הזכויות והחובות של המשתמשים
 
 תנאי שימוש

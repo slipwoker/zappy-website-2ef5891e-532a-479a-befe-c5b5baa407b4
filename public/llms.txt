@@ -7,65 +7,65 @@
 ## Pages
 
 ### בית
-https://-2ef5891e.zappy5.app
+https://example.com
 ספורט ימי אקסטרים בישראל מעולם לא היה מרגש כל כך! גלוש על הגל מציעה כרטיסים לחוויות מים בלתי נשכחות. הזמן את ההרפתקה שלך עוד היום!
 
 ### חוויות
-https://-2ef5891e.zappy5.app/experiences
+https://example.com/experiences
 גלה עשרות פעילויות גיבוש בים וספורט מים אקסטרימי: גלישה, אייקייק, ג&#39;ט סקי ועוד. קנה כרטיסים לחוויות מים מהנות ומרגשות ביותר בישראל!
 
 ### אודות
-https://-2ef5891e.zappy5.app/about
+https://example.com/about
 אנחנו לא סתם פלטפורמה — אנחנו אנשי ים שחיים את האדרנלין. הכירו את הצוות שמאחורי גלוש על הגל ואת המשימה שלנו להפוך כל רגע בים לחוויה של פעם בחיים.
 
 ### צור קשר
-https://-2ef5891e.zappy5.app/contact
+https://example.com/contact
 יש שאלה? רוצים להזמין חוויית ספורט ימי אקסטרים קבוצתית או פעילויות גיבוש בים? צרו איתנו קשר עכשיו ונתאים לכם את ההרפתקה המושלמת על המים!
 
 ### Products
-https://-2ef5891e.zappy5.app/products
+https://example.com/products
 המוצרים שלנו - גלוש על הגל
 
 ### Cart
-https://-2ef5891e.zappy5.app/cart
+https://example.com/cart
 עגלת הקניות שלך
 
 ### Checkout
-https://-2ef5891e.zappy5.app/checkout
+https://example.com/checkout
 תשלום
 
 ### Login
-https://-2ef5891e.zappy5.app/login
+https://example.com/login
 התחברות לקוחות
 
 ### Account
-https://-2ef5891e.zappy5.app/account
+https://example.com/account
 החשבון שלי
 
 ### Order Success
-https://-2ef5891e.zappy5.app/order-success
+https://example.com/order-success
 תודה על ההזמנה
 
 ### Product Detail
-https://-2ef5891e.zappy5.app/product/:slug
+https://example.com/product/:slug
 פרטי המוצר - גלוש על הגל
 
 ### Category
-https://-2ef5891e.zappy5.app/category/:slug
+https://example.com/category/:slug
 מוצרים - גלוש על הגל
 
 ## Legal & Policy
 
 ### Privacy Policy
-https://-2ef5891e.zappy5.app/privacy
+https://example.com/privacy
 Information about how user data is collected, stored, and protected.
 
 ### Terms & Conditions
-https://-2ef5891e.zappy5.app/terms
+https://example.com/terms
 Legal terms describing service usage, rights, and policies.
 
 ### Accessibility Statement
-https://-2ef5891e.zappy5.app/accessibility
+https://example.com/accessibility
 Information about WCAG compliance and accessibility features.
 
 ---
@@ -93,8 +93,8 @@ An extreme water sports platform where users can browse and purchase tickets for
 
 # Machine-readable feeds
 
-- Sitemap (XML): https://-2ef5891e.zappy5.app/sitemap.xml
-- Robots: https://-2ef5891e.zappy5.app/robots.txt
-- Flattened page text (for LLMs): https://-2ef5891e.zappy5.app/llms-full.txt
-- Products (JSON): https://-2ef5891e.zappy5.app/products.json
-- Products (Google Merchant RSS): https://-2ef5891e.zappy5.app/product-feed.xml
+- Sitemap (XML): https://example.com/sitemap.xml
+- Robots: https://example.com/robots.txt
+- Flattened page text (for LLMs): https://example.com/llms-full.txt
+- Products (JSON): https://example.com/products.json
+- Products (Google Merchant RSS): https://example.com/product-feed.xml
