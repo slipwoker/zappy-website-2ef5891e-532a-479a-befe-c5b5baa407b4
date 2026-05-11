@@ -1,0 +1,100 @@
+# גלוש על הגל — Generative Engine Optimization Map
+
+> An extreme water sports platform where users can browse and purchase tickets for a variety of thrilling aquatic activities. The business revolves around adrenaline-fueled experiences on the water, offering multiple types of extreme sports options. The brand carries an adventurous, energetic vibe centered around ocean and water-based excitement.
+
+---
+
+## Pages
+
+### בית
+https://example.com
+הפלטפורמה המובילה לספורט ימי אקסטרים בישראל! גלו עשרות פעילויות מרגשות בים, רכשו כרטיסים בקלות ותחוו אדרנלין אמיתי על המים. הרפתקה מחכה לכם!
+
+### חוויות
+https://example.com/experiences
+מגוון חוויות ספורט ימי אקסטרים שיגרמו ללב לדפוק מהר יותר! גלישה, סאפ, ג׳ט סקי ועוד — בחרו את האתגר שלכם ורכשו כרטיסים לספורט מים עוד היום. אל תפספסו!
+
+### אודות
+https://example.com/about
+פעילויות גיבוש בים ברמה אחרת — זה מה שאנחנו עושים מאהבה! הכירו את הצוות שמאחורי גלוש על הגל, את הערכים שמניעים אותנו ולמה אלפי אנשים בחרו בנו לחוויה ימית בלתי נשכחת.
+
+### צור קשר
+https://example.com/contact
+יש לכם שאלות על פעילויות גיבוש בים או רוצים לתאם חוויה קבוצתית? צרו איתנו קשר עכשיו ונתאים לכם את חבילת הספורט הימי המושלמת. המומחים שלנו זמינים וממתינים לכם!
+
+### Products
+https://example.com/products
+המוצרים שלנו - גלוש על הגל
+
+### Cart
+https://example.com/cart
+עגלת הקניות שלך
+
+### Checkout
+https://example.com/checkout
+תשלום
+
+### Login
+https://example.com/login
+התחברות לקוחות
+
+### Account
+https://example.com/account
+החשבון שלי
+
+### Order Success
+https://example.com/order-success
+תודה על ההזמנה
+
+### Product Detail
+https://example.com/product/:slug
+פרטי המוצר - גלוש על הגל
+
+### Category
+https://example.com/category/:slug
+מוצרים - גלוש על הגל
+
+## Legal & Policy
+
+### Privacy Policy
+https://example.com/privacy
+Information about how user data is collected, stored, and protected.
+
+### Terms & Conditions
+https://example.com/terms
+Legal terms describing service usage, rights, and policies.
+
+### Accessibility Statement
+https://example.com/accessibility
+Information about WCAG compliance and accessibility features.
+
+---
+
+## Products
+
+_No products are currently configured._
+
+---
+
+# Business Context (for LLM understanding)
+
+## About גלוש על הגל
+An extreme water sports platform where users can browse and purchase tickets for a variety of thrilling aquatic activities. The business revolves around adrenaline-fueled experiences on the water, offering multiple types of extreme sports options. The brand carries an adventurous, energetic vibe centered around ocean and water-based excitement.
+
+## Target Audience
+- חובבי ספורט מים אקסטרים
+- תיירים מחפשי הרפתקאות
+- פעילויות לבניית צוותים
+
+## Industry
+ספורט ימי ופנאי
+
+---
+
+# Machine-readable feeds
+
+- Sitemap (XML): https://example.com/sitemap.xml
+- Robots: https://example.com/robots.txt
+- Flattened page text (for LLMs): https://example.com/llms-full.txt
+- Products (JSON): https://example.com/products.json
+- Products (Google Merchant RSS): https://example.com/product-feed.xml

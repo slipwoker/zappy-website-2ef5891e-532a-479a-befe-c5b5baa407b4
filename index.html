@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <title>ספורט ימי אקסטרים בישראל — גלוש על הגל</title>
+    <meta name="description" content="הפלטפורמה המובילה לספורט ימי אקסטרים בישראל! גלו עשרות פעילויות מרגשות בים, רכשו כרטיסים בקלות ותחוו אדרנלין אמיתי על המים. הרפתקה מחכה לכם!">
+    <meta name="keywords" content="ספורט ימי אקסטרים בישראל, כרטיסים לספורט מים, גלישה על גלים למתחילים, פעילויות ימיות מרגשות">
+    
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512x512.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <!-- Zappy Analytics -->
+<script>
+(function() {
+  'use strict';
+  
+  // Configuration
+  var config = {
+    websiteId: '2ef5891e-532a-479a-befe-c5b5baa407b4',
+    apiUrl: 'https://qaapi.zappy5.com/api/analytics/track',
+    sessionDuration: 30 * 60 * 1000, // 30 minutes
+    visitorDuration: 30 * 24 * 60 * 60 * 1000, // 30 days
+    trackPageViews: true,
+    trackClicks: true,
+    trackFormSubmissions: true
+  };
+  
+  // Generate or retrieve persistent visitor ID (30 days)
+  function getVisitorId() {
+    var visitorKey = 'zappy_visitor_' + config.websiteId;
+    var visitor = null;
+    
+    try {
+      visitor = localStorage.getItem(visitorKey);
+      if (visitor) {
+        var visitorData = JSON.parse(visitor);
+        var now = Date.now();
+        
+        // Check if visitor ID is still valid (30 days)
+        if (now - visitorData.created < config.visitorDuration) {
+          // Update last seen timestamp
+          visitorData.lastSeen = now;
+          localStorage.setItem(visitorKey, JSON.stringify(visitorData));
+          return visitorData.id;
+        }
+      }
+    } catch (e) {
+      console.warn('Zappy Analytics: LocalStorage not available');
+    }
+    
+    // Generate new visitor ID
+    var newVisitorId = 'zv_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    
+    try {
+      localStorage.setItem(visitorKey, JSON.stringify({
+        id: newVisitorId,
+        created: Date.now(),
+        lastSeen: Date.now()
+      }));
+    } catch (e) {
+      // Continue without local storage
+    }
+    
+    return newVisitorId;
+  }
+  
+  // Generate or retrieve session ID (30 minutes)
+  function getSessionId() {
+    var sessionKey = 'zappy_session_' + config.websiteId;
+    var session = null;
+    
+    try {
+      session = sessionStorage.getItem(sessionKey);
+      if (session) {
+        var sessionData = JSON.parse(session);
+        var now = Date.now();
+        
+        // Check if session is still valid
+        if (now - sessionData.timestamp < config.sessionDuration) {
+          // Update timestamp
+          sessionData.timestamp = now;
+          sessionStorage.setItem(sessionKey, JSON.stringify(sessionData));
+          return sessionData.id;
+        }
+      }
+    } catch (e) {
+      console.warn('Zappy Analytics: SessionStorage not available');
+    }
+    
+    // Generate new session ID
+    var newSessionId = 'zs_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    
+    try {
+      sessionStorage.setItem(sessionKey, JSON.stringify({
+        id: newSessionId,
+        timestamp: Date.now()
+      }));
+    } catch (e) {
+      // Continue without session storage
+    }
+    
+    return newSessionId;
+  }
+  
+  var visitorId = getVisitorId();
+  var sessionId = getSessionId();
+  
+  // Track an event
+  function trackEvent(eventType, data) {
+    data = data || {};
+    
+    var eventData = {
+      website_id: config.websiteId,
+      event_type: eventType,
+      page_path: window.location.pathname,
+      referrer: document.referrer || 'direct',
+      visitor_id: visitorId,
+      session_id: sessionId,
+      metadata: data
+    };
+    
+    // Use sendBeacon if available (better for page unload events)
+    if (navigator.sendBeacon) {
+      var blob = new Blob([JSON.stringify(eventData)], { type: 'application/json' });
+      navigator.sendBeacon(config.apiUrl, blob);
+    } else {
+      // Fallback to fetch
+      fetch(config.apiUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(eventData),
+        keepalive: true
+      }).catch(function(error) {
+        console.warn('Zappy Analytics: Failed to track event', error);
+      });
+    }
+  }
+  
+  // Track page view
+  if (config.trackPageViews) {
+    trackEvent('pageview', {
+      title: document.title,
+      url: window.location.href
+    });
+  }
+  
+  // Track clicks on important elements
+  if (config.trackClicks) {
+    document.addEventListener('click', function(e) {
+      var target = e.target;
+      
+      // Track button clicks (counted as actions)
+      if (target.tagName === 'BUTTON' || target.closest('button')) {
+        var button = target.tagName === 'BUTTON' ? target : target.closest('button');
+        trackEvent('click', {
+          element: 'button',
+          text: button.textContent.trim().substring(0, 100),
+          id: button.id || null,
+          class: button.className || null
+        });
+      }
+      
+      // Track link clicks (navigation - not counted as actions)
+      else if (target.tagName === 'A' || target.closest('a')) {
+        var link = target.tagName === 'A' ? target : target.closest('a');
+        trackEvent('navigation', {
+          element: 'link',
+          text: link.textContent.trim().substring(0, 100),
+          href: link.href,
+          external: link.hostname !== window.location.hostname
+        });
+      }
+    }, true);
+  }
+  
+  // Track form submissions
+  if (config.trackFormSubmissions) {
+    document.addEventListener('submit', function(e) {
+      var form = e.target;
+      
+      trackEvent('form_submit', {
+        form_id: form.id || null,
+        form_name: form.name || null,
+        form_action: form.action || null,
+        form_method: form.method || 'GET'
+      });
+    }, true);
+  }
+  
+  // Track time on page (send on page unload)
+  var pageLoadTime = Date.now();
+  
+  window.addEventListener('beforeunload', function() {
+    var timeOnPage = Math.floor((Date.now() - pageLoadTime) / 1000); // in seconds
+    
+    trackEvent('page_unload', {
+      time_on_page: timeOnPage,
+      page_path: window.location.pathname
+    });
+  });
+  
+  // Expose tracking function globally for custom events
+  window.zappyAnalytics = {
+    track: trackEvent,
+    getVisitorId: function() { return visitorId; },
+    getSessionId: function() { return sessionId; }
+  };
+  
+})();
+</script>
+<!-- End Zappy Analytics -->
+    <meta property="og:title" content="ספורט ימי אקסטרים בישראל — גלוש על הגל">
+    <meta property="og:description" content="הפלטפורמה המובילה לספורט ימי אקסטרים בישראל! גלו עשרות פעילויות מרגשות בים, רכשו כרטיסים בקלות ותחוו אדרנלין אמיתי על המים. הרפתקה מחכה לכם!">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ספורט ימי אקסטרים בישראל — גלוש על הגל">
+    <meta name="twitter:description" content="הפלטפורמה המובילה לספורט ימי אקסטרים בישראל! גלו עשרות פעילויות מרגשות בים, רכשו כרטיסים בקלות ותחוו אדרנלין אמיתי על המים. הרפתקה מחכה לכם!">
+    <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .skip-link { position: absolute; left: -9999px; top: 0; padding: 12px 18px; background: var(--bg-dark, #1a1a1a); color: var(--text-light, #fff); font-weight: 600; border-radius: 0 0 8px 0; z-index: 10000; }
+    .skip-link:focus { left: 0; outline: 2px solid var(--ring, #fff); outline-offset: 2px; }
+    :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 3px; }
+  </style>
+
+
+  
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512x512.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <!-- Cookie Consent -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.css">
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.umd.js"></script>
+    <!-- Mickidum Accessibility Toolbar -->
+    <script src="https://cdn.jsdelivr.net/gh/mickidum/acc_toolbar/acctoolbar/acctoolbar.min.js"></script>
+    <link rel="stylesheet" href="/styles.css">
+
+    <style id="zappy-dropdown-submenu-styles">
+      /* ========== DESKTOP DROPDOWN SUBMENU STYLES ========== */
+      /* Base styles for dropdown submenus - parent must be positioned */
+      .nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu) { position: relative; }
+      /* Submenu base - hidden by default */
+      .nav-menu .sub-menu, nav .sub-menu, .navbar .sub-menu, #navMenu .sub-menu { display: block !important; position: absolute !important; top: 100%; left: 0; min-width: 220px; background: white; border-radius: 8px; box-shadow: 0 8px 25px rgba(0,0,0,0.15); padding: 8px 0; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease; z-index: 1000; list-style: none; pointer-events: none; }
+      /* CRITICAL: Desktop hover styles to show dropdown */
+      .nav-menu li:hover > .sub-menu, nav li:hover > .sub-menu, .navbar li:hover > .sub-menu, #navMenu li:hover > .sub-menu { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; pointer-events: auto !important; }
+      /* Submenu item styling */
+      .sub-menu li { list-style: none; margin: 0; padding: 0; }
+      .sub-menu a { display: block !important; padding: 10px 16px !important; color: var(--text-dark, #333) !important; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background-color 0.2s; }
+      .sub-menu .zappy-nav-child > a { padding-left: 28px !important; font-size: 0.9em !important; opacity: 0.85 !important; }
+      [dir="rtl"] .sub-menu .zappy-nav-child > a, html[lang="he"] .sub-menu .zappy-nav-child > a, html[lang="ar"] .sub-menu .zappy-nav-child > a { padding-left: 10px !important; padding-right: 28px !important; }
+      .sub-menu .zappy-nav-parent > a { font-weight: 600 !important; }
+      .sub-menu a:hover { background-color: #f5f5f5; }
+      /* RTL (Hebrew/Arabic) dropdown positioning */
+      [dir="rtl"] .nav-menu .sub-menu, [dir="rtl"] nav .sub-menu, [dir="rtl"] .navbar .sub-menu, html[lang="he"] .nav-menu .sub-menu, html[lang="he"] nav .sub-menu, html[lang="he"] .navbar .sub-menu, html[lang="ar"] .nav-menu .sub-menu, html[lang="ar"] nav .sub-menu, html[lang="ar"] .navbar .sub-menu { left: auto !important; right: 0 !important; }
+      /* Hide empty dropdown menus (exclude catalog sub-menus that use <a> children instead of <li>) */
+      .sub-menu:empty, .sub-menu:not(:has(li:not(.zappy-hidden-menu-item))):not(:has(> a)), .sub-menu:not(:has(li)):not(:has(> a)) { display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+      /* Desktop: show submenu on Menu Group hover */
+      li:has(.menu-group-title):hover > .sub-menu { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; pointer-events: auto !important; }
+      /* Menu Group title styling */
+      .nav-menu > li > .menu-group-title, #navMenu > li > .menu-group-title { display: inline-block; padding: 0.5rem 1rem; cursor: default; user-select: none; }
+      
+      /* ========== MOBILE SUBMENU STYLES ========== */
+      @media (max-width: 768px) {
+        .nav-menu .sub-menu, nav .sub-menu, .navbar .sub-menu, #navMenu .sub-menu { position: static !important; transform: none !important; box-shadow: none !important; background: transparent !important; max-height: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: max-height 0.3s ease, opacity 0.3s ease; padding: 0 !important; border-radius: 0 !important; }
+        .navbar .sub-menu.mobile-expanded, .nav-menu .sub-menu.mobile-expanded, #navMenu .sub-menu.mobile-expanded { max-height: none !important; overflow-y: visible !important; opacity: 1 !important; visibility: visible !important; padding: 8px 0 8px 16px !important; }
+        [dir="rtl"] .sub-menu.mobile-expanded, html[lang="he"] .sub-menu.mobile-expanded { padding: 8px 16px 8px 0 !important; }
+        /* Disable hover behavior on mobile */
+        .nav-menu li:hover > .sub-menu, nav li:hover > .sub-menu, .navbar li:hover > .sub-menu, #navMenu li:hover > .sub-menu { opacity: 0; visibility: hidden; pointer-events: none; }
+        .nav-menu li > .sub-menu.mobile-expanded, nav li > .sub-menu.mobile-expanded, .navbar li > .sub-menu.mobile-expanded, #navMenu li > .sub-menu.mobile-expanded { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
+        .nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu) { display: flex !important; flex-wrap: wrap !important; align-items: center !important; position: relative !important; min-height: 44px !important; }
+        .nav-menu li:has(.sub-menu) > a, nav li:has(.sub-menu) > a, .navbar li:has(.sub-menu) > a, #navMenu li:has(.sub-menu) > a { flex: 1 !important; min-width: 0 !important; }
+        .nav-menu li:has(.sub-menu) > .menu-group-title, nav li:has(.sub-menu) > .menu-group-title, .navbar li:has(.sub-menu) > .menu-group-title, #navMenu li:has(.sub-menu) > .menu-group-title { flex: 1 !important; min-width: 0 !important; padding: 0 !important; line-height: inherit !important; }
+        .nav-menu li:has(.sub-menu) > .sub-menu, nav li:has(.sub-menu) > .sub-menu, .navbar li:has(.sub-menu) > .sub-menu, #navMenu li:has(.sub-menu) > .sub-menu { flex-basis: 100% !important; width: 100% !important; }
+        .nav-menu li:has(.sub-menu) > a [class*="chevron"], .nav-menu li:has(.sub-menu) > a [class*="arrow"], .nav-menu li:has(.sub-menu) > a .fa-chevron-down, .nav-menu li:has(.sub-menu) > a .fa-angle-down, nav li:has(.sub-menu) > a [class*="chevron"], nav li:has(.sub-menu) > a [class*="arrow"], #navMenu li:has(.sub-menu) > a [class*="chevron"], #navMenu li:has(.sub-menu) > a [class*="arrow"] { display: none !important; visibility: hidden !important; }
+        .mobile-submenu-toggle { display: flex !important; align-items: center !important; justify-content: center !important; width: 44px !important; height: auto !important; background: transparent !important; border: none !important; cursor: pointer !important; color: var(--text-light) !important; position: static !important; flex-shrink: 0 !important; align-self: stretch !important; z-index: 2 !important; padding: 0 !important; margin: 0 !important; }
+        .mobile-submenu-toggle::after { content: '' !important; width: 0 !important; height: 0 !important; border-left: 6px solid transparent !important; border-right: 6px solid transparent !important; border-top: 7px solid currentColor !important; transition: transform 0.3s ease !important; }
+        .mobile-submenu-toggle.expanded::after { transform: rotate(180deg) !important; }
+        .sub-menu a { padding: 10px 0 !important; display: block !important; color: var(--text-light) !important; white-space: normal !important; }
+        .sub-menu .zappy-nav-child > a { padding-left: 28px !important; font-size: 0.9em !important; opacity: 0.85 !important; }
+        [dir="rtl"] .sub-menu .zappy-nav-child > a, html[lang="he"] .sub-menu .zappy-nav-child > a, html[lang="ar"] .sub-menu .zappy-nav-child > a { padding-left: 0 !important; padding-right: 28px !important; }
+        .sub-menu .zappy-nav-parent > a { font-weight: 600 !important; }
+        .nav-menu.active, #navMenu.active { max-width: 100vw !important; overflow-x: hidden !important; box-sizing: border-box !important; }
+        .navbar .sub-menu li a, nav.navbar .sub-menu li a, .zappy-products-dropdown .sub-menu a { color: var(--text-light) !important; }
+      }
+      @media (min-width: 769px) { .mobile-submenu-toggle { display: none !important; } }
+    </style>
+
+    <style id="zappy-widget-visibility">
+      html[dir="rtl"] .whatsapp-float { right: 20px !important; left: auto !important; }
+      html[dir="ltr"] .whatsapp-float, html:not([dir]) .whatsapp-float { left: 20px !important; right: auto !important; }
+      html[dir="rtl"] #mic-access-tool-general-button, html[dir="rtl"] .mic-access-tool-general-button,
+      html[dir="rtl"] #mic-init-access-tool .mic-access-tool-general-button,
+      html[dir="rtl"] #mic-init-access-tool #mic-access-tool-general-button,
+      html[dir="rtl"] ._access-icon { left: 20px !important; right: auto !important; }
+      html[dir="ltr"] #mic-access-tool-general-button, html[dir="ltr"] .mic-access-tool-general-button,
+      html[dir="ltr"] #mic-init-access-tool .mic-access-tool-general-button,
+      html[dir="ltr"] #mic-init-access-tool #mic-access-tool-general-button,
+      html[dir="ltr"] ._access-icon,
+      html:not([dir]) #mic-access-tool-general-button, html:not([dir]) .mic-access-tool-general-button,
+      html:not([dir]) #mic-init-access-tool .mic-access-tool-general-button,
+      html:not([dir]) #mic-init-access-tool #mic-access-tool-general-button,
+      html:not([dir]) ._access-icon { right: 20px !important; left: auto !important; }
+      @media (max-width: 768px) { .whatsapp-float { display: flex !important; } }
+      @media (min-width: 769px) { .whatsapp-float { display: flex !important; } }
+      @media (max-width: 768px) {
+        #mic-access-tool-general-button, .mic-access-tool-general-button,
+        #mic-init-access-tool .mic-access-tool-general-button, #mic-init-access-tool #mic-access-tool-general-button,
+        ._access-icon { display: flex !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
+        #mic-access-tool-box.opened-mic-access-tool, .mic-access-tool-box.opened-mic-access-tool,
+        #mic-init-access-tool #mic-access-tool-box.opened-mic-access-tool {
+          visibility: visible !important; opacity: 1 !important; pointer-events: auto !important;
+        }
+      }
+      @media (min-width: 769px) {
+        #mic-access-tool-general-button, .mic-access-tool-general-button,
+        #mic-init-access-tool .mic-access-tool-general-button, #mic-init-access-tool #mic-access-tool-general-button,
+        ._access-icon { display: flex !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
+        #mic-access-tool-box.opened-mic-access-tool, .mic-access-tool-box.opened-mic-access-tool,
+        #mic-init-access-tool #mic-access-tool-box.opened-mic-access-tool {
+          visibility: visible !important; opacity: 1 !important; pointer-events: auto !important;
+        }
+      }
+    </style>
+</head>
+<body>
+
+
+    <div class="mobile-search-panel" id="mobile-search-panel">
+      <div class="search-wrapper">
+        <input type="text" id="mobile-search-input" placeholder="חיפוש מוצרים..." autocomplete="off">
+        <button class="search-submit" id="mobile-search-submit" title="חיפוש">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+        </button>
+        <button class="close-search" id="close-mobile-search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="search-results" id="mobile-search-results"></div>
+    </div>
+  
+<script>window.ZAPPY_WEBSITE_ID = "2ef5891e-532a-479a-befe-c5b5baa407b4";window.ZAPPY_API_BASE = "https://qaapi.zappy5.com";</script><a class="skip-link" href="#main">דלג לתוכן הראשי</a>
+  <nav class="navbar" dir="rtl">
+  <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+    <svg class="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+    <svg class="close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" style="display: none;">
+      <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+  </button>
+
+  <button class="phone-header-btn" data-phone="" aria-label="Call">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+    </svg>
+  </button>
+
+  <div class="nav-container">
+    <div class="nav-right-group"><div class="nav-brand">
+      <a href="/" class="logo-link"><img class="logo" src="/assets/site-----image-1.webp" alt="גלוש על הגל"></a>
+    </div><ul class="nav-menu" id="navMenu">
+
+    <li class="menu-item-has-children zappy-products-dropdown">
+      <a href="/products">
+        מוצרים
+        <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 9l6 6 6-6"></path>
+        </svg>
+      </a>
+      <ul class="sub-menu" id="zappy-nav-category-links">
+        <li><a href="/products">כל המוצרים</a></li>
+        <!-- Categories will be loaded dynamically -->
+      </ul>
+    </li>
+  <li><a href="/">בית</a></li><li><a href="/experiences">חוויות</a></li><li><a href="/about">אודות</a></li><li><a href="/contact">צור קשר</a></li></ul><div class="nav-ecommerce-icons nav-icons-left"><a href="/login" class="login-link nav-login" title="התחברות"><svg class="login-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></a><a href="#cart" class="cart-link nav-cart" id="cart-drawer-toggle" title="עגלת קניות"><svg class="cart-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg><span class="cart-count">0</span></a><div class="nav-search-box">
+    <input type="text" class="nav-search-input" id="nav-search-input" placeholder="חיפוש מוצרים..." autocomplete="off">
+    <button class="nav-search-btn" id="nav-search-btn" title="חיפוש">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+    </button>
+    <div class="nav-search-results" id="nav-search-results"></div>
+  </div></div><div class="nav-ecommerce-icons nav-icons-right"><button class="nav-search-toggle" id="mobile-search-toggle" title="חיפוש"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg></button></div></div>
+
+    
+
+    
+  </div>
+</nav>
+
+    <nav class="zappy-catalog-menu rtl" id="zappy-catalog-menu" dir="rtl" style="display:none">
+      <div class="catalog-menu-container">
+        <a href="/products" class="catalog-menu-item catalog-menu-all">כל המוצרים</a>
+        <div class="catalog-menu-categories" id="zappy-category-links">
+          <!-- Categories will be loaded dynamically -->
+        </div>
+      </div>
+    </nav>
+  
+<script>
+
+// Navbar Mobile Menu Toggle and Contrast Fix
+(function() {
+  // Use 'load' event instead of 'DOMContentLoaded' to ensure we run AFTER all other scripts
+  window.addEventListener('load', function() {
+    
+    // FIX MOBILE BUTTON CONTRAST
+    // Detect navbar background color and apply contrasting color to mobile buttons
+    const navbar = document.querySelector('.navbar, nav, header');
+    if (!navbar) {
+      console.log('[Navbar] Navbar element not found');
+      return;
+    }
+    
+    // DECLARE VARIABLES EARLY to avoid Temporal Dead Zone errors
+    // These are used in multiple places below
+    let mobileToggle = document.getElementById('mobileToggle') ||
+                       document.querySelector('.mobile-toggle') ||
+                       document.querySelector('.hamburger') ||
+                       document.querySelector('.hamburger-menu') ||
+                       document.querySelector('.menu-toggle') ||
+                       document.querySelector('.burger-menu') ||
+                       document.querySelector('[aria-label="Menu"]') ||
+                       document.querySelector('[aria-label="תפריט"]');
+    
+    const phoneBtn = document.querySelector('.phone-header-btn');
+    
+    const computedStyle = window.getComputedStyle(navbar);
+    let bgColor = computedStyle.backgroundColor;
+    
+    console.log('[Navbar] Initial navbar background:', bgColor);
+    
+    // Check if background is transparent or rgba with 0 alpha
+    const isTransparent = bgColor === 'transparent' || 
+                         bgColor === 'rgba(0, 0, 0, 0)' ||
+                         (bgColor.startsWith('rgba') && bgColor.includes(', 0)'));
+    
+    if (isTransparent) {
+      // Check for background-image or gradient
+      const bgImage = computedStyle.backgroundImage;
+      if (bgImage && bgImage !== 'none') {
+        console.log('[Navbar] Navbar has background image/gradient, using dark text');
+        bgColor = 'rgb(240, 240, 240)'; // Assume light background
+      } else {
+        // Transparent navbar - check body background
+        const bodyBg = window.getComputedStyle(document.body).backgroundColor;
+        console.log('[Navbar] Navbar transparent, using body background:', bodyBg);
+        bgColor = bodyBg;
+      }
+    }
+    
+    // Calculate luminance to determine if background is light or dark
+    const rgb = bgColor.match(/\d+/g);
+    if (rgb && rgb.length >= 3) {
+      const r = parseInt(rgb[0]);
+      const g = parseInt(rgb[1]);
+      const b = parseInt(rgb[2]);
+      const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      
+      // Mobile button colors are set by Claude's AI-generated CSS (same as .nav-menu a)
+      // No dynamic color overrides needed - colors come from the generated navbar CSS
+      console.log('[Navbar] Mobile button colors preserved from Claude CSS (luminance:', luminance.toFixed(2) + ')');
+      
+      // FIX ICON SIZES - Ensure SVGs are properly sized and visible
+      // INJECT CRITICAL CSS TO OVERRIDE ANY CONFLICTING RULES
+      const criticalCSS = document.createElement('style');
+      criticalCSS.id = 'zappy-mobile-nav-fix';
+      const htmlLang = document.documentElement.lang || 'en';
+      const htmlDir = document.documentElement.dir || 'ltr';
+      // Check both dir attribute AND lang for RTL detection
+      // dir="rtl" is the most reliable indicator
+      const isRTL = htmlDir === 'rtl' || htmlLang === 'he' || htmlLang === 'ar';
+      
+      criticalCSS.textContent = `
+        /* Hide mobile buttons on desktop, show only on mobile */
+        @media (min-width: 769px) {
+          .mobile-toggle,
+          .phone-header-btn {
+            display: none !important;
+          }
+        }
+        
+        /* Show and position mobile buttons correctly on mobile */
+        @media (max-width: 768px) {
+          .mobile-toggle,
+          .phone-header-btn {
+            position: absolute !important;
+            top: 0 !important;
+            bottom: 0 !important;
+            margin-top: auto !important;
+            margin-bottom: auto !important;
+            z-index: 1001 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 36px !important;
+            height: 36px !important;
+            border-radius: 50% !important;
+            border: none !important;
+            cursor: pointer !important;
+            padding: 6px !important;
+            background: none !important;
+            color: var(--nav-text, var(--text-light)) !important;
+            touch-action: manipulation !important;
+            -webkit-tap-highlight-color: transparent !important;
+          }
+          
+          /* LTR positioning (default): hamburger LEFT, phone RIGHT */
+          html:not([dir="rtl"]):not([lang="he"]):not([lang="ar"]) .mobile-toggle,
+          html[dir="ltr"] .mobile-toggle {
+            left: 12px !important;
+            right: auto !important;
+          }
+          html:not([dir="rtl"]):not([lang="he"]):not([lang="ar"]) .phone-header-btn,
+          html[dir="ltr"] .phone-header-btn {
+            right: 12px !important;
+            left: auto !important;
+          }
+          
+          /* RTL positioning: hamburger RIGHT, phone LEFT */
+          html[dir="rtl"] .mobile-toggle,
+          html[lang="he"] .mobile-toggle,
+          html[lang="ar"] .mobile-toggle {
+            right: 12px !important;
+            left: auto !important;
+          }
+          html[dir="rtl"] .phone-header-btn,
+          html[lang="he"] .phone-header-btn,
+          html[lang="ar"] .phone-header-btn {
+            left: 12px !important;
+            right: auto !important;
+          }
+          
+          /* CRITICAL: Ensure nav-container has min-height on mobile */
+          /* All children are positioned absolutely/fixed on mobile, so height:auto collapses to 0 */
+          .nav-container {
+            min-height: 70px !important;
+            position: relative !important;
+          }
+          
+          /* Ensure SVG icons are properly sized and inherit color */
+          .mobile-toggle svg,
+          .phone-header-btn svg {
+            width: 24px !important;
+            height: 24px !important;
+            /* Don't force display - let JavaScript control hamburger/close toggle */
+          }
+          
+          /* Reset nav-cta-container on mobile - remove desktop box-shadow/padding */
+          /* that creates a visible ghost box when CTA button is hidden */
+          .nav-cta-container {
+            box-shadow: none !important;
+            padding: 0 !important;
+          }
+          
+          /* Hide nav-cta-container entirely on mobile when there's no lang-switcher */
+          /* (only the CTA button is inside, and it's hidden on mobile) */
+          .nav-cta-container:not(:has(.lang-switcher)) {
+            display: none !important;
+          }
+          
+          /* CRITICAL: Prevent hero image fade gradient from bleeding over headline text */
+          /* The .image-fade-gradient has bottom: -30px (extends below parent) */
+          /* On mobile stacked layout, this overlaps the h1 text below the image */
+          .hero-image-column {
+            overflow: hidden !important;
+          }
+          .image-fade-gradient {
+            bottom: 0 !important;
+          }
+          
+          /* Hide desktop language switcher on mobile - hamburger menu handles it */
+          /* High specificity to override stored CSS */
+          .lang-switcher,
+          .nav-cta-container .lang-switcher,
+          .nav-container .lang-switcher,
+          .navbar .lang-switcher,
+          .navbar .nav-cta-container .lang-switcher {
+            display: none !important;
+          }
+        }
+      `;
+      
+      // Remove existing fix if present and inject new one
+      const existing = document.getElementById('zappy-mobile-nav-fix');
+      if (existing) existing.remove();
+      document.head.appendChild(criticalCSS);
+      
+      console.log('[Navbar] Critical CSS injected for mobile nav positioning');
+      
+      // ONLY apply inline positioning styles on mobile viewport
+      // On desktop, the CSS handles hiding these buttons with display: none
+      // Inline styles were breaking desktop layout by overriding CSS
+      const isMobileViewport = window.innerWidth <= 768;
+      
+      if (mobileToggle) {
+        // Icon sizing applies to all viewports for consistency
+        const hamburgerIcon = mobileToggle.querySelector('.hamburger-icon');
+        const closeIcon = mobileToggle.querySelector('.close-icon');
+        
+        if (hamburgerIcon) {
+          hamburgerIcon.style.setProperty('width', '24px', 'important');
+          hamburgerIcon.style.setProperty('height', '24px', 'important');
+          hamburgerIcon.style.setProperty('display', 'block', 'important'); // Show hamburger by default
+        }
+        if (closeIcon) {
+          closeIcon.style.setProperty('width', '24px', 'important');
+          closeIcon.style.setProperty('height', '24px', 'important');
+          closeIcon.style.setProperty('display', 'none', 'important'); // Hide close icon by default
+        }
+        
+        // ONLY set positioning inline styles on mobile
+        if (isMobileViewport) {
+          mobileToggle.style.setProperty('position', 'absolute', 'important');
+          mobileToggle.style.setProperty('top', '0', 'important');
+          mobileToggle.style.setProperty('bottom', '0', 'important');
+          mobileToggle.style.setProperty('margin-top', 'auto', 'important');
+          mobileToggle.style.setProperty('margin-bottom', 'auto', 'important');
+          mobileToggle.style.setProperty('z-index', '1001', 'important');
+          
+          // Clear any inline left/right so CSS can take over based on html[dir]
+          mobileToggle.style.removeProperty('left');
+          mobileToggle.style.removeProperty('right');
+          
+          console.log('[Navbar] Mobile toggle positioning applied (mobile viewport)');
+        } else {
+          // On desktop, clear any positioning styles to let CSS handle it
+          mobileToggle.style.removeProperty('position');
+          mobileToggle.style.removeProperty('top');
+          mobileToggle.style.removeProperty('transform');
+          mobileToggle.style.removeProperty('z-index');
+          mobileToggle.style.removeProperty('left');
+          mobileToggle.style.removeProperty('right');
+          console.log('[Navbar] Desktop viewport - cleared mobile toggle inline positioning');
+        }
+      }
+      
+      if (phoneBtn) {
+        // Icon sizing applies to all viewports
+        const phoneIcon = phoneBtn.querySelector('svg');
+        if (phoneIcon) {
+          phoneIcon.style.width = '24px';
+          phoneIcon.style.height = '24px';
+          phoneIcon.setAttribute('width', '24');
+          phoneIcon.setAttribute('height', '24');
+        }
+        
+        // ONLY set positioning inline styles on mobile
+        if (isMobileViewport) {
+          phoneBtn.style.setProperty('position', 'absolute', 'important');
+          phoneBtn.style.setProperty('top', '0', 'important');
+          phoneBtn.style.setProperty('bottom', '0', 'important');
+          phoneBtn.style.setProperty('margin-top', 'auto', 'important');
+          phoneBtn.style.setProperty('margin-bottom', 'auto', 'important');
+          phoneBtn.style.setProperty('z-index', '1001', 'important');
+          
+          // Clear any inline left/right so CSS can take over based on html[dir]
+          phoneBtn.style.removeProperty('left');
+          phoneBtn.style.removeProperty('right');
+          
+          console.log('[Navbar] Phone button positioning applied (mobile viewport)');
+        } else {
+          // On desktop, clear any positioning styles to let CSS handle it
+          phoneBtn.style.removeProperty('position');
+          phoneBtn.style.removeProperty('top');
+          phoneBtn.style.removeProperty('transform');
+          phoneBtn.style.removeProperty('z-index');
+          phoneBtn.style.removeProperty('left');
+          phoneBtn.style.removeProperty('right');
+          console.log('[Navbar] Desktop viewport - cleared phone button inline positioning');
+        }
+      }
+    } else {
+      console.log('[Navbar] Could not parse background color:', bgColor);
+    }
+    
+    // MOBILE MENU TOGGLE
+    // Re-query in case DOM changed (mobileToggle already declared at top of function)
+    mobileToggle = document.getElementById('mobileToggle') ||
+                   document.querySelector('.mobile-toggle') ||
+                   document.querySelector('.hamburger') ||
+                   document.querySelector('.hamburger-menu') ||
+                   document.querySelector('.menu-toggle') ||
+                   document.querySelector('.burger-menu') ||
+                   document.querySelector('[aria-label="Menu"]') ||
+                   document.querySelector('[aria-label="תפריט"]');
+    
+    // EXPANDED SEARCH: Find nav menu by ID or class
+    const navMenu = document.getElementById('navMenu') ||
+                  document.querySelector('.nav-menu') ||
+                  document.querySelector('.nav-links') ||
+                  document.querySelector('nav ul:not(.submenu)');
+    
+    if (!mobileToggle || !navMenu) {
+      console.log('[Navbar] Mobile toggle or menu not found:', { toggle: !!mobileToggle, menu: !!navMenu });
+      return;
+    }
+    
+    // Ensure navMenu has ID for CSS targeting
+    if (!navMenu.id) {
+      navMenu.id = 'navMenu';
+    }
+    
+    console.log('[Navbar] Initializing mobile menu...');
+    
+    // Remove any existing event listeners by cloning the button
+    const newToggle = mobileToggle.cloneNode(true);
+    mobileToggle.parentNode.replaceChild(newToggle, mobileToggle);
+    
+    // Toggle menu handler (shared by click and touchend)
+    function handleToggle(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      
+      const hamburgerIcon = newToggle.querySelector('.hamburger-icon');
+      const closeIcon = newToggle.querySelector('.close-icon');
+      const isActive = navMenu.classList.contains('active');
+      
+      if (isActive) {
+        // Close menu
+        navMenu.classList.remove('active');
+        if (hamburgerIcon) hamburgerIcon.style.setProperty('display', 'block', 'important');
+        if (closeIcon) closeIcon.style.setProperty('display', 'none', 'important');
+        document.body.style.overflow = '';
+        console.log('[Navbar] Menu closed');
+      } else {
+        // Open menu
+        navMenu.classList.add('active');
+        if (hamburgerIcon) hamburgerIcon.style.setProperty('display', 'none', 'important');
+        if (closeIcon) closeIcon.style.setProperty('display', 'block', 'important');
+        document.body.style.overflow = 'hidden';
+        console.log('[Navbar] Menu opened');
+      }
+    }
+    
+    // Use click for desktop/emulation and touchend as iOS Safari fallback.
+    // Prevent double-fire with a timestamp guard.
+    var lastToggleTime = 0;
+    function guardedToggle(e) {
+      var now = Date.now();
+      if (now - lastToggleTime < 300) return;
+      lastToggleTime = now;
+      handleToggle(e);
+    }
+    
+    newToggle.addEventListener('click', guardedToggle);
+    newToggle.addEventListener('touchend', guardedToggle);
+    
+    // Close menu when clicking nav links (but NOT dropdown toggles)
+    const navLinks = navMenu.querySelectorAll('a');
+    navLinks.forEach(function(link) {
+      link.addEventListener('click', function() {
+        // Don't close if it's a dropdown child (unless it's a real navigation link)
+        if (this.getAttribute('href') === '#') return;
+        
+        const hamburgerIcon = newToggle.querySelector('.hamburger-icon');
+        const closeIcon = newToggle.querySelector('.close-icon');
+        
+        navMenu.classList.remove('active');
+        if (hamburgerIcon) hamburgerIcon.style.setProperty('display', 'block', 'important');
+        if (closeIcon) closeIcon.style.setProperty('display', 'none', 'important');
+        document.body.style.overflow = '';
+        console.log('[Navbar] Menu closed (link clicked)');
+      });
+    });
+    
+    // DROPDOWN MENU TOGGLE (for mobile and touch devices)
+    var dropdownToggles = navMenu.querySelectorAll('.dropdown-toggle');
+    dropdownToggles.forEach(function(toggle) {
+      toggle.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var parent = this.closest('.nav-dropdown');
+        if (!parent) return;
+        
+        // Close other open dropdowns at the same level
+        var siblings = parent.parentNode.querySelectorAll('.nav-dropdown.open');
+        siblings.forEach(function(sib) {
+          if (sib !== parent) sib.classList.remove('open');
+        });
+        
+        parent.classList.toggle('open');
+        console.log('[Navbar] Dropdown toggled:', parent.classList.contains('open') ? 'open' : 'closed');
+      });
+    });
+    
+    // Close dropdowns when clicking outside
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.nav-dropdown')) {
+        var openDropdowns = document.querySelectorAll('.nav-dropdown.open');
+        openDropdowns.forEach(function(dd) { dd.classList.remove('open'); });
+      }
+    });
+    
+    console.log('[Navbar] Dropdown handlers initialized for ' + dropdownToggles.length + ' dropdowns');
+    
+    // Phone button functionality (phoneBtn already declared at top of function)
+    if (phoneBtn) {
+      phoneBtn.addEventListener('click', function() {
+        // Get phone number from placeholder in page or use default
+        const phoneLinks = document.querySelectorAll('a[href^="tel:"]');
+        const phoneNumber = phoneLinks.length > 0 
+          ? phoneLinks[0].getAttribute('href').replace('tel:', '')
+          : '[business_phone]';
+        
+        window.location.href = 'tel:' + phoneNumber;
+        console.log('[Navbar] Phone button clicked');
+      });
+    }
+    
+    console.log('[Navbar] Mobile menu initialized successfully');
+    
+    // WhatsApp button visibility is now controlled via CSS (siteSettings).
+    // No JS-based desktop hiding — the button is visible on both mobile and desktop by default.
+  });
+})();
+
+</script>
+  
+  <main id="main">
+    <section class="index-hero-section editorial-section" data-layout-spec="בית-hero" dir="rtl" data-hero-type="text-only">
+
+  <!-- Decorative: Turquoise wave brush left edge -->
+  <svg viewBox="0 0 200 400" class="index-hero-section__deco-wave-left" aria-hidden="true" data-no-icon-edit="true" focusable="false">
+    <path d="M 10 50 Q 55 105 30 160 Q 8 210 42 265 Q 72 315 48 368" stroke="#00BCD4" stroke-width="44" fill="none" stroke-linecap="round" opacity="0.85"></path>
+  </svg>
+
+  <!-- Decorative: White diagonal brush right edge -->
+  <svg viewBox="0 0 200 300" class="index-hero-section__deco-brush-right" aria-hidden="true" data-no-icon-edit="true" focusable="false">
+    <path d="M 10 10 L 180 50 L 148 124 L 192 204 L 98 285" stroke="#FFFFFF" stroke-width="52" fill="none" stroke-linecap="round" opacity="0.55"></path>
+  </svg>
+
+  <!-- Grain texture overlay -->
+  <div class="index-hero-section__grain" aria-hidden="true"></div>
+
+  <!-- Topographic wave lines overlay -->
+  <svg class="index-hero-section__topo" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-no-icon-edit="true" focusable="false">
+    <g fill="none" stroke="rgba(0,184,217,0.09)" stroke-width="1.5">
+      <path d="M-100,200 Q200,160 400,220 Q600,280 800,200 Q1000,120 1200,190 Q1350,240 1540,180"></path>
+      <path d="M-100,300 Q180,260 380,330 Q580,400 780,310 Q980,220 1180,295 Q1360,355 1540,280"></path>
+      <path d="M-100,420 Q220,370 440,440 Q660,510 860,420 Q1060,330 1260,405 Q1400,455 1540,390"></path>
+      <path d="M-100,540 Q200,490 420,560 Q640,630 840,540 Q1040,450 1240,520 Q1390,570 1540,505"></path>
+      <path d="M-100,660 Q240,610 460,680 Q680,750 880,660 Q1080,570 1280,640 Q1420,690 1540,625"></path>
+    </g>
+  </svg>
+
+  <!-- Main editorial grid -->
+  <div class="index-hero-section__editorial-grid editorial-grid">
+
+    <!-- Text column -->
+    <div class="index-hero-section__editorial-text editorial-text" data-reveal="">
+      <p class="eyebrow index-hero-section__eyebrow">ספורט ימי אקסטרים בישראל</p>
+
+      <h1 class="display-xl index-hero-section__headline">
+        גלוש<br>
+        <span class="index-hero-section__headline-accent">על הגל</span><br>
+        <span class="index-hero-section__headline-sub">חווה את האדרנלין</span>
+      </h1>
+
+      <h3 class="index-hero-section__subtitle">גלה, בחר וקנה כרטיסים לפעילויות ימיות אקסטרימיות — הרפתקאות שלא תשכח לעולם.</h3>
+
+      <div class="index-hero-section__cta-row">
+        <a href="/contact" class="index-hero-section__btn-primary" data-magnet="0.25">צור קשר</a>
+        <a href="/experiences" class="index-hero-section__btn-secondary">לכל הפעילויות <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+      </div>
+    </div>
+
+    <!-- Media column (editorial-media scaffold required) -->
+    <figure class="index-hero-section__editorial-media editorial-media" aria-hidden="true">
+      <!-- Decorative abstract wave shape instead of photo for type_only treatment -->
+      <div class="index-hero-section__wave-art">
+        <svg viewBox="0 0 480 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true" data-no-icon-edit="true" focusable="false" style="width:100%;height:100%;display:block;">
+          <defs>
+            <radialGradient id="waveGrad1" cx="40%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#00B8D9" stop-opacity="0.7"></stop>
+              <stop offset="100%" stop-color="#0B4F6C" stop-opacity="0.1"></stop>
+            </radialGradient>
+            <radialGradient id="waveGrad2" cx="60%" cy="65%" r="55%">
+              <stop offset="0%" stop-color="#FF7A59" stop-opacity="0.55"></stop>
+              <stop offset="100%" stop-color="#0B4F6C" stop-opacity="0.0"></stop>
+            </radialGradient>
+            <filter id="blur1"><feGaussianBlur stdDeviation="18"></feGaussianBlur></filter>
+          </defs>
+          <!-- Bloom blobs -->
+          <ellipse cx="200" cy="220" rx="180" ry="160" fill="url(#waveGrad1)" filter="url(#blur1)"></ellipse>
+          <ellipse cx="310" cy="380" rx="140" ry="120" fill="url(#waveGrad2)" filter="url(#blur1)"></ellipse>
+          <!-- Wave lines -->
+          <g fill="none" stroke="rgba(0,184,217,0.28)" stroke-width="2">
+            <path d="M20,180 Q100,140 200,200 Q300,260 400,190 Q450,160 470,175"></path>
+            <path d="M20,240 Q110,200 210,265 Q310,330 410,255 Q455,225 475,240"></path>
+            <path d="M20,310 Q120,270 220,335 Q320,400 420,325 Q460,295 478,310"></path>
+            <path d="M20,390 Q130,350 230,415 Q330,480 430,405 Q465,375 480,390"></path>
+          </g>
+          <!-- Coral accent ring -->
+          <circle cx="340" cy="160" r="60" fill="none" stroke="#FF7A59" stroke-width="3" opacity="0.45"></circle>
+          <circle cx="340" cy="160" r="42" fill="none" stroke="#FF7A59" stroke-width="1.5" opacity="0.25"></circle>
+          <!-- Turquoise dot cluster -->
+          <circle cx="80" cy="420" r="8" fill="#00B8D9" opacity="0.5"></circle>
+          <circle cx="100" cy="440" r="5" fill="#00B8D9" opacity="0.35"></circle>
+          <circle cx="65" cy="445" r="4" fill="#00B8D9" opacity="0.3"></circle>
+        </svg>
+      </div>
+    </figure>
+
+  </div>
+
+  <!-- Scroll cue -->
+  <div class="index-hero-section__scroll-cue" aria-label="גלול למטה">
+    <div class="index-hero-section__scroll-line"></div>
+    <svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true" data-no-icon-edit="true" focusable="false">
+      <path d="M 2 2 L 10 10 L 18 2" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+    <span class="index-hero-section__scroll-label">גלול למטה</span>
+  </div>
+
+  <!-- Bottom wave divider → next light section -->
+  <div class="index-hero-section__divider-wrapper" aria-hidden="true">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,90 L0,48 Q80,30 180,50 Q300,72 420,42 Q540,14 660,44 Q780,72 900,40 Q1020,10 1140,42 Q1260,72 1360,46 Q1400,38 1440,50 L1440,90 Z" fill="#F4F7FA"></path>
+    </svg>
+  </div>
+
+</section>
+
+    <section class="featured-products-section" id="featured-products" data-zappy-dynamic="true">
+      <div class="container">
+        <h2 class="section-title">מוצרים מומלצים</h2>
+        <div class="product-grid featured-grid" id="zappy-featured-products">
+          <div class="loading-products">טוען מוצרים...</div>
+        </div>
+        <div class="view-all-products">
+          <a href="/products" class="btn btn-primary">צפה בכל המוצרים →</a>
+        </div>
+      </div>
+    </section>
+  
+
+    <section class="featured-categories-section" id="featured-categories" data-zappy-dynamic="true">
+      <div class="container">
+        <h2 class="section-title">קנו לפי קטגוריה</h2>
+        <div class="category-blocks" id="zappy-featured-categories">
+          <div class="loading-categories">טוען מוצרים...</div>
+        </div>
+      </div>
+    </section>
+  
+
+<section class="index-features-section bento-section" data-layout-spec="בית-features" dir="rtl">
+  <!-- Decorative wave line -->
+  <svg class="index-features-wave-deco" data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,30 Q150,10 300,30 T600,30 T900,30 T1200,30" stroke="#00C9A7" stroke-width="1.5" fill="none" opacity="0.18"></path>
+  </svg>
+
+  <div class="index-features-container">
+    <!-- Intro block -->
+    <div class="index-features-intro" data-reveal="">
+      <span class="eyebrow">למה לבחור בנו</span>
+      <h2>הפלטפורמה המובילה לספורט ימי אקסטרים בישראל</h2>
+      <p class="index-features-subtitle">מגוון פעילויות מרגשות, ציוד פרימיום, ומדריכים מוסמכים — הכל במקום אחד. קנו כרטיסים לספורט מים ותתחילו את ההרפתקה שלכם.</p>
+    </div>
+
+    <!-- Bento Grid -->
+    <div class="bento-grid" data-reveal-stagger="">
+
+      <!-- XL Tile: Flagship promise -->
+      <article class="bento-tile bento-tile--xl">
+        <div class="bento-tile-icon-bg">
+          <svg data-element-type="icon" data-icon-type="svg" aria-hidden="true" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="60" cy="80" rx="55" ry="22" fill="var(--secondary)" opacity="0.12"></ellipse>
+            <path d="M10,70 Q30,50 50,65 Q70,80 90,55 Q110,30 120,45" stroke="var(--secondary)" stroke-width="3" fill="none" opacity="0.35"></path>
+            <path d="M0,80 Q20,60 40,75 Q60,90 80,65 Q100,40 120,55" stroke="var(--primary)" stroke-width="2" fill="none" opacity="0.2"></path>
+          </svg>
+        </div>
+        <div class="bento-tile-content">
+          <div class="bento-tile-icon">
+            <svg data-element-type="icon" data-icon-type="svg" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="20" r="20" fill="var(--secondary)" opacity="0.15"></circle>
+              <path d="M8,26 Q14,18 20,22 Q26,26 32,16" stroke="var(--secondary)" stroke-width="2.5" stroke-linecap="round" fill="none"></path>
+              <circle cx="20" cy="14" r="4" fill="var(--primary)" opacity="0.7"></circle>
+            </svg>
+          </div>
+          <h3>חוויית גלישה שלא תשכחו</h3>
+          <p>אנחנו מציעים את מגוון פעילויות הגיבוש בים הרחב ביותר בישראל — מגלישה על גלים ועד צלילה עמוקה. כל פעילות מלווה במדריכים מוסמכים ובציוד בטיחות מהשורה הראשונה, כדי שתוכלו להתמקד רק בהנאה.</p>
+          <div class="bento-tile-stats">
+            <div class="bento-stat">
+              <span class="bento-stat-num" data-count-up="50" data-count-suffix="+">50+</span>
+              <span class="bento-stat-label">סוגי פעילויות</span>
+            </div>
+            <div class="bento-stat">
+              <span class="bento-stat-num" data-count-up="12000" data-count-suffix="+">12,000+</span>
+              <span class="bento-stat-label">לקוחות מרוצים</span>
+            </div>
+            <div class="bento-stat">
+              <span class="bento-stat-num" data-count-up="98" data-count-suffix="%">98%</span>
+              <span class="bento-stat-label">שביעות רצון</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- MD Tile: Activity variety -->
+      <article class="bento-tile bento-tile--md">
+        <div class="bento-tile-icon">
+          <svg data-element-type="icon" data-icon-type="svg" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="18" fill="var(--accent)" opacity="0.12"></circle>
+            <path d="M6,24 Q10,16 14,20 Q18,24 22,14 Q26,4 30,10" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" fill="none"></path>
+            <circle cx="14" cy="12" r="3" fill="var(--accent)" opacity="0.6"></circle>
+            <circle cx="26" cy="20" r="2" fill="var(--secondary)" opacity="0.7"></circle>
+          </svg>
+        </div>
+        <h3>מגוון פעילויות אקסטרים</h3>
+        <p>סקי ים, גלישת גלים, ג'ט סקי, פאדלבורד, קיטסרפינג ועוד — כל סוגי ספורט המים האקסטרים במקום אחד. בחרו את ההרפתקה שמתאימה לכם.</p>
+        <ul class="bento-feature-list">
+          <li><i class="fa fa-check" aria-hidden="true"></i> סקי ים ופאדלבורד</li>
+          <li><i class="fa fa-check" aria-hidden="true"></i> ג'ט סקי וגלישת גלים</li>
+          <li><i class="fa fa-check" aria-hidden="true"></i> קיטסרפינג וצלילה</li>
+        </ul>
+      </article>
+
+      <!-- SM Tile: Thrill factor -->
+      <article class="bento-tile bento-tile--sm bento-tile--dark">
+        <div class="bento-tile-icon">
+          <svg data-element-type="icon" data-icon-type="svg" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="16" fill="var(--accent)" opacity="0.2"></circle>
+            <path d="M16,4 L18.5,12 L27,12 L20.5,17 L23,25 L16,20 L9,25 L11.5,17 L5,12 L13.5,12 Z" fill="var(--accent)" opacity="0.85"></path>
+          </svg>
+        </div>
+        <h3>פקטור האדרנלין</h3>
+        <p>פעילויות ברמות עוצמה שונות — מהנאה משפחתית ועד אקסטרים מלא. בחרו את רמת הריגוש שלכם.</p>
+      </article>
+
+      <!-- MD Tile: Beginner to advanced -->
+      <article class="bento-tile bento-tile--md">
+        <div class="bento-tile-icon">
+          <svg data-element-type="icon" data-icon-type="svg" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="18" fill="var(--primary)" opacity="0.1"></circle>
+            <rect x="8" y="22" width="4" height="8" rx="2" fill="var(--secondary)" opacity="0.5"></rect>
+            <rect x="16" y="16" width="4" height="14" rx="2" fill="var(--secondary)" opacity="0.75"></rect>
+            <rect x="24" y="10" width="4" height="20" rx="2" fill="var(--primary)" opacity="0.85"></rect>
+          </svg>
+        </div>
+        <h3>מתחילים ועד מקצוענים</h3>
+        <p>גלישה על גלים למתחילים? בהחלט. אנחנו מתאימים כל פעילות לרמת הניסיון שלכם. קורסי מבוא, הדרכות פרטיות, ותוכניות מתקדמות — הכל זמין.</p>
+        <div class="bento-level-bar">
+          <span class="bento-level-label">מתחיל</span>
+          <div class="bento-level-track">
+            <div class="bento-level-fill"></div>
+          </div>
+          <span class="bento-level-label">מקצוען</span>
+        </div>
+      </article>
+
+      <!-- SM Tile: Coastal atmosphere -->
+      <article class="bento-tile bento-tile--sm bento-tile--mint">
+        <div class="bento-tile-icon">
+          <svg data-element-type="icon" data-icon-type="svg" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="16" fill="var(--secondary)" opacity="0.15"></circle>
+            <path d="M4,20 Q8,14 12,18 Q16,22 20,14 Q24,6 28,12" stroke="var(--secondary)" stroke-width="2" stroke-linecap="round" fill="none"></path>
+            <circle cx="16" cy="10" r="4" fill="#FFD700" opacity="0.7"></circle>
+            <path d="M14,10 L18,10" stroke="#FFD700" stroke-width="1.5" opacity="0.5"></path>
+          </svg>
+        </div>
+        <h3>אווירת חוף ים</h3>
+        <p>הפעילויות שלנו מתקיימות בחופים היפים ביותר בישראל — נוף עוצר נשימה כלול.</p>
+      </article>
+
+      <!-- MD Accent Tile: Group experiences -->
+      <article class="bento-tile bento-tile--md bento-tile--accent">
+        <div class="bento-tile-icon">
+          <svg data-element-type="icon" data-icon-type="svg" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="18" fill="#fff" opacity="0.15"></circle>
+            <circle cx="12" cy="14" r="5" fill="#fff" opacity="0.7"></circle>
+            <circle cx="24" cy="14" r="5" fill="#fff" opacity="0.7"></circle>
+            <path d="M4,28 Q12,22 20,26 Q28,30 32,24" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.8"></path>
+          </svg>
+        </div>
+        <h3>חוויות קבוצתיות</h3>
+        <p>ימי גיבוש, מסיבות רווקים, ואירועי חברה — אנחנו מתמחים בפעילויות גיבוש בים לקבוצות מכל הגדלים. חבילות מותאמות אישית לכל צוות.</p>
+        <span class="deco-tag" style="background:#00BCD4;color:#FFFFFF;padding:0.3rem 0.8rem;border-radius:999px;display:inline-block;font-weight:600;font-size:0.75rem;margin-top:0.75rem">פופולרי</span>
+      </article>
+
+    </div>
+  </div>
+
+  <!-- Bottom diagonal divider -->
+  <div class="index-features-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,80 L0,55 Q100,48 200,52 T400,46 Q500,44 600,50 T800,44 Q900,48 1000,42 T1200,48 L1200,80 Z" fill="#061B33"></path>
+      <path d="M0,58 Q150,50 300,55 T600,50 T900,54 T1200,50" stroke="var(--secondary)" stroke-width="1.5" fill="#061B33" opacity="0.25"></path>
+    </svg>
+  </div>
+</section>
+
+<section class="index-experiences-story-section dualpanel-section" data-layout-spec="בית-experiences-story" dir="rtl">
+  <div class="dualpanel-grid">
+
+    <!-- START PANE: Light background with text content -->
+    <aside class="dualpanel-pane dualpanel-pane--start" data-reveal="">
+      <p class="eyebrow">חוויות ספורט ימי אקסטרים בישראל</p>
+      <h2 class="dualpanel-title">
+        חוויה <span class="story-accent-text">בלתי שכיחה</span>
+        <br>על הגל
+      </h2>
+      <p class="dualpanel-copy">
+        מרכבות מהירות על פני הגלים ועד טיסה חופשית באוויר — אנחנו מציעים את מגוון פעילויות הספורט הימי האקסטרים המרגשות ביותר. בחרו את ההרפתקה שלכם וקנו כרטיסים בקלות.
+      </p>
+
+      <!-- 4-column icon feature grid -->
+      <div class="story-icon-grid">
+        <div class="story-icon-item">
+          <div class="story-icon-circle">
+            <div style="background:#E0F7FA;border-radius:50%;width:60px;height:60px;display:grid;place-items:center">
+              <i class="fas fa-credit-card" style="color:#00BCD4;font-size:1.5rem" aria-hidden="true"></i>
+            </div>
+          </div>
+          <span class="story-icon-label">זיכוי מיידי</span>
+        </div>
+        <div class="story-icon-item">
+          <div class="story-icon-circle">
+            <div style="background:#E0F7FA;border-radius:50%;width:60px;height:60px;display:grid;place-items:center">
+              <i class="fas fa-user-check" style="color:#00BCD4;font-size:1.5rem" aria-hidden="true"></i>
+            </div>
+          </div>
+          <span class="story-icon-label">מדריכים מוסמכים</span>
+        </div>
+        <div class="story-icon-item">
+          <div class="story-icon-circle">
+            <div style="background:#E0F7FA;border-radius:50%;width:60px;height:60px;display:grid;place-items:center">
+              <i class="fas fa-calendar" style="color:#00BCD4;font-size:1.5rem" aria-hidden="true"></i>
+            </div>
+          </div>
+          <span class="story-icon-label">ליקוטים משודרגים</span>
+        </div>
+        <div class="story-icon-item">
+          <div class="story-icon-circle">
+            <div style="background:#E0F7FA;border-radius:50%;width:60px;height:60px;display:grid;place-items:center">
+              <i class="fas fa-gift" style="color:#00BCD4;font-size:1.5rem" aria-hidden="true"></i>
+            </div>
+          </div>
+          <span class="story-icon-label">הזמנות ומבצעים</span>
+        </div>
+      </div>
+
+      <!-- Story blocks -->
+      <div class="story-blocks">
+        <div class="story-block" data-reveal="">
+          <span class="story-number">01</span>
+          <div class="story-block-content">
+            <h3>רכיבה על גלים — תחושת מהירות טהורה</h3>
+            <p>הרגישו את האדרנלין מתפרץ כשאתם חותכים את פני המים במהירות מסחררת. מג׳ט סקי, סקי מים וגלישת מנוע — מושלמים למי שמחפש ריגוש מיידי ועוצמה בלתי מתפשרת.</p>
+          </div>
+        </div>
+        <div class="story-block" data-reveal="">
+          <span class="story-number">02</span>
+          <div class="story-block-content">
+            <h3>גלישה על הגל — חופש בטהרתו</h3>
+            <p>גלישה על גלים למתחילים ועד מתקדמים — כרטיסים לספורט מים שמחברים אתכם לים בצורה הכי אותנטית שיש. כייטסרפינג, ווינדסרפינג וסאפ לכל רמות הניסיון.</p>
+          </div>
+        </div>
+        <div class="story-block" data-reveal="">
+          <span class="story-number">03</span>
+          <div class="story-block-content">
+            <h3>פעילויות אוויר ומים — הרפתקה אמיתית</h3>
+            <p>לאלו שחולמים לעוף — פלייבורד, פאראסיילינג וצלילה חופשית. פעילויות גיבוש בים שיוצרות זיכרונות לכל החיים ומאחדות קבוצות בחוויה בלתי נשכחת.</p>
+          </div>
+        </div>
+      </div>
+
+      <a class="btn btn-primary story-cta" href="#" data-magnet="0.2">
+        <i class="fas fa-ticket-alt" aria-hidden="true"></i>
+        קנו כרטיסים עכשיו
+      </a>
+    </aside>
+
+    <!-- END PANE: Full-bleed action photo -->
+    <aside class="dualpanel-pane dualpanel-pane--end" data-reveal="">
+      <div class="story-image-wrapper">
+        <img data-placeholder="index-experiences-story-image-1" data-context="A dramatic action photo of a kitesurfer launching high above the ocean waves, silhouetted against a vivid blue sky and turquoise Mediterranean water. The kitesurfer performs an aerial trick with the kite visible above. Cinematic, high-energy water sports photography with motion blur at the edges suggesting speed and freedom. Shot from a low angle to emphasize the height of the jump." width="700" height="900" src="/assets/site-----image-2.webp" alt="קייטסרפר מבצע תרגיל אוויר מרהיב מעל גלי הים">
+        <div class="story-image-caption">
+          <span class="story-caption-tag">ספורט ימי אקסטרים בישראל</span>
+          <p>מעל הגלים, מתחת לשמיים — ההרפתקה מתחילה כאן</p>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Bottom wave divider -->
+  <div class="story-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,90 L0,55 Q120,35 240,48 T480,38 Q600,28 720,42 T960,35 Q1080,28 1200,42 T1440,38 L1440,90 Z" fill="#F4F7FA" opacity="0.6"></path>
+      <path d="M0,90 L0,65 Q180,45 360,58 T720,48 Q900,38 1080,52 T1440,48 L1440,90 Z" fill="#F4F7FA"></path>
+    </svg>
+  </div>
+</section>
+
+<section class="index-testimonials-section pullquote-section" data-layout-spec="בית-testimonials" dir="rtl">
+  <div class="its-inner">
+    <!-- Left: dark editorial panel -->
+    <div class="its-left-panel">
+      <div class="its-left-content">
+        <span class="its-eyebrow eyebrow">לקוחות מספרים</span>
+        <h2 class="its-heading">רגעים<br>שלא<br>שוכחים</h2>
+        <p class="its-subtext">ספורט ימי אקסטרים בישראל — חוויות שנחרטות בזיכרון לנצח.</p>
+        <div class="its-wave-deco" aria-hidden="true">
+          <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 220 32" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <path d="M0,16 Q27,4 55,16 T110,16 T165,16 T220,16" stroke="#00B8D9" stroke-width="2.5" fill="none" opacity="0.55"></path>
+            <path d="M0,24 Q27,12 55,24 T110,24 T165,24 T220,24" stroke="#FF7A59" stroke-width="1.5" fill="none" opacity="0.35"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="its-left-bg-overlay" aria-hidden="true"></div>
+    </div>
+    <!-- Right: light testimonials panel -->
+    <div class="its-right-panel">
+      <div class="its-cards-stack" data-reveal-stagger="">
+        <!-- Testimonial 1 -->
+        <article class="its-card">
+          <blockquote>
+            <div class="its-quote-mark" aria-hidden="true">“</div>
+            <h3 class="its-speaker-type">תייר הרפתקאות</h3>
+            <p class="its-quote-text">"הגעתי לגלוש על הגל בלי ניסיון קודם וחזרתי הביתה עם סיפור שאספר כל חיי. הצוות, הגלים, האדרנלין — הכל היה מושלם."</p>
+            <footer>
+              <cite class="its-cite">אורי לוי, תל אביב</cite>
+            </footer>
+          </blockquote>
+          <div class="its-card-accent" aria-hidden="true"></div>
+        </article>
+        <!-- Testimonial 2 -->
+        <article class="its-card">
+          <blockquote>
+            <div class="its-quote-mark" aria-hidden="true">“</div>
+            <h3 class="its-speaker-type">מארגן גיבוש צוות</h3>
+            <p class="its-quote-text">"ארגנו פעילות גיבוש בים לחברה שלנו — 40 איש, ספורט מים אקסטרים, צחוק ואחווה. פשוט לא היה כמוהו. כרטיסים לספורט מים לא היה קל יותר לרכוש."</p>
+            <footer>
+              <cite class="its-cite">מיכל שרון, מנהלת HR</cite>
+            </footer>
+          </blockquote>
+          <div class="its-card-accent" aria-hidden="true"></div>
+        </article>
+        <!-- Testimonial 3 -->
+        <article class="its-card">
+          <blockquote>
+            <div class="its-quote-mark" aria-hidden="true">“</div>
+            <h3 class="its-speaker-type">חובב ספורט קיצוני</h3>
+            <p class="its-quote-text">"זו כבר הפעם השלישית שאני חוזר. כל פעם פעילות אחרת, כל פעם תחושה חדשה. גלישה על גלים למתחילים ועד ג'ט סקי — הפלטפורמה הכי טובה שיש."</p>
+            <footer>
+              <cite class="its-cite">דניאל כהן, חיפה</cite>
+            </footer>
+          </blockquote>
+          <div class="its-card-accent" aria-hidden="true"></div>
+        </article>
+      </div>
+      <!-- CTA -->
+      <div class="its-cta-row" data-reveal="">
+        <p class="its-cta-text">מוכנים לחוות את זה בעצמכם?</p>
+        <a href="/contact" class="its-cta-link">התחילו לתכנן את ההרפתקה שלכם <span aria-hidden="true">←</span></a>
+      </div>
+    </div>
+  </div>
+  <!-- Bottom foam divider -->
+  <div class="its-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,60 L0,32 Q60,22 120,30 T240,26 Q300,30 360,22 T480,28 Q540,24 600,30 T720,22 Q780,28 840,24 T960,30 Q1020,22 1080,28 T1200,24 Q1260,30 1320,22 T1440,28 L1440,60 Z" fill="var(--bg-dark)"></path>
+    </svg>
+  </div>
+</section>
+
+<section class="index-cta-section cta-section" data-layout-spec="בית-cta" dir="rtl">
+  <!-- Abstract current-line texture SVG background -->
+  <svg class="index-cta-section__texture" aria-hidden="true" data-no-icon-edit="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" preserveAspectRatio="none">
+    <path d="M0,80 Q150,60 300,90 T600,70 T900,85 T1200,65" stroke="rgba(0,184,217,0.12)" stroke-width="2" fill="none"></path>
+    <path d="M0,140 Q200,115 400,145 T800,125 T1200,140" stroke="rgba(0,184,217,0.08)" stroke-width="1.5" fill="none"></path>
+    <path d="M0,200 Q250,175 500,205 T1000,185 T1200,200" stroke="rgba(0,184,217,0.10)" stroke-width="2" fill="none"></path>
+    <path d="M0,260 Q180,240 360,265 T720,248 T1080,262 T1200,250" stroke="rgba(0,184,217,0.07)" stroke-width="1.5" fill="none"></path>
+    <path d="M0,320 Q300,298 600,322 T1200,305" stroke="rgba(0,184,217,0.09)" stroke-width="2" fill="none"></path>
+    <!-- Lagoon bloom left -->
+    <radialGradient id="lagoon-bloom-l" cx="15%" cy="50%" r="40%">
+      <stop offset="0%" stop-color="#00B8D9" stop-opacity="0.18"></stop>
+      <stop offset="100%" stop-color="#00B8D9" stop-opacity="0"></stop>
+    </radialGradient>
+    <rect width="100%" height="100%" fill="url(#lagoon-bloom-l)"></rect>
+    <!-- Coral bloom right -->
+    <radialGradient id="coral-bloom-r" cx="85%" cy="50%" r="35%">
+      <stop offset="0%" stop-color="#FF7A59" stop-opacity="0.14"></stop>
+      <stop offset="100%" stop-color="#FF7A59" stop-opacity="0"></stop>
+    </radialGradient>
+    <rect width="100%" height="100%" fill="url(#coral-bloom-r)"></rect>
+  </svg>
+
+  <!-- Main CTA Band -->
+  <div class="cta-band" data-reveal="">
+    <span class="eyebrow index-cta-section__eyebrow">ספורט ימי אקסטרים בישראל</span>
+    <h2 class="index-cta-section__heading">מוכן לרכב על הגל הבא שלך?</h2>
+    <p class="index-cta-section__sub">בין אם אתה מגיע עם חברים, קבוצה, תיירים או סתם מחפש אדרנלין — יש לנו את הפעילות המושלמת בשבילך על המים.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="/contact" data-magnet="0.2">
+        <i class="fas fa-ticket-alt" aria-hidden="true"></i>
+        קנה כרטיסים עכשיו
+      </a>
+      <a class="btn btn-secondary" href="/contact">
+        <i class="fas fa-phone-alt" aria-hidden="true"></i>
+        צור קשר
+      </a>
+    </div>
+  </div>
+
+  <!-- Stats Band -->
+  <div class="index-cta-section__stats-band">
+    <div class="index-cta-section__stats-grid">
+
+      <!-- Stat 1: Customers -->
+      <div class="index-cta-section__stat-item">
+        <div class="index-cta-section__stat-icon-wrap">
+          <i class="fas fa-users" aria-hidden="true"></i>
+        </div>
+        <div class="index-cta-section__stat-content">
+          <span class="index-cta-section__stat-number" data-count-up="25000" data-count-suffix="+">25,000+</span>
+          <span class="index-cta-section__stat-label">לקוחות מרוצים</span>
+        </div>
+      </div>
+
+      <!-- Stat 2: Years -->
+      <div class="index-cta-section__stat-item">
+        <div class="index-cta-section__stat-icon-wrap">
+          <i class="fas fa-calendar" aria-hidden="true"></i>
+        </div>
+        <div class="index-cta-section__stat-content">
+          <span class="index-cta-section__stat-number" data-count-up="10" data-count-suffix="+">10+</span>
+          <span class="index-cta-section__stat-label">שנות ניסיון</span>
+        </div>
+      </div>
+
+      <!-- Stat 3: Locations -->
+      <div class="index-cta-section__stat-item">
+        <div class="index-cta-section__stat-icon-wrap">
+          <i class="fas fa-location-dot" aria-hidden="true"></i>
+        </div>
+        <div class="index-cta-section__stat-content">
+          <span class="index-cta-section__stat-number" data-count-up="15" data-count-suffix="+">15+</span>
+          <span class="index-cta-section__stat-label">אתרי פעילות</span>
+        </div>
+      </div>
+
+      <!-- Stat 4: Rating -->
+      <div class="index-cta-section__stat-item">
+        <div class="index-cta-section__stat-icon-wrap">
+          <i class="fas fa-star" aria-hidden="true"></i>
+        </div>
+        <div class="index-cta-section__stat-content">
+          <span class="index-cta-section__stat-number">4.9/5</span>
+          <span class="index-cta-section__stat-label">דירוג ממוצע</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+  </main>
+  
+  <footer class="site-footer" dir="rtl">
+  <div class="footer-wave">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#16324F"></path>
+    </svg>
+  </div>
+
+  <div class="footer-main">
+    <div class="footer-container">
+      <div class="footer-grid">
+
+        <!-- Column 1: Company Info -->
+        <div class="footer-col footer-brand">
+          <div class="footer-logo-wrap">
+            <img src="/assets/logo.webp" alt="גלוש על הגל" class="logo">
+          </div>
+          <p class="footer-tagline">חוויות ספורט ימי בלתי נשכחות — גלוש, חתור, ותחיה את הרגע.</p>
+          <div class="footer-social">
+            
+            
+            
+          </div>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div class="footer-col">
+          <h4 class="footer-heading"><span class="heading-accent"></span>ניווט מהיר</h4>
+          <ul class="footer-links">
+            <li><a href="/">בית</a></li>
+            <li><a href="/experiences">חוויות</a></li>
+            <li><a href="/about">אודות</a></li>
+            <li><a href="/contact">צור קשר</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Contact -->
+        <div class="footer-col">
+          <h4 class="footer-heading"><span class="heading-accent"></span>צרו קשר</h4>
+          <ul class="footer-contact">
+            <li>
+              <span class="contact-icon"><i class="fas fa-envelope"></i></span>
+              <span class="contact-text"><a href="mailto:[business_email]">[business_email]</a></span>
+            </li>
+            <li>
+              <span class="contact-icon"><i class="fas fa-phone"></i></span>
+              <span class="contact-text"><a href="tel:[business_phone]">[business_phone]</a></span>
+            </li>
+            <li><a href="/"><span class="contact-icon"><i class="fas fa-map-marker-alt"></i></span>
+              <span class="contact-text">[business_address]</span></a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Hours / Extra -->
+        <div class="footer-col">
+          <h4 class="footer-heading"><span class="heading-accent"></span>שעות פעילות</h4>
+          <ul class="footer-hours">
+            <li><a href="/"><span>ראשון – חמישי</span><span>08:00 – 18:00</span></a></li>
+            <li><a href="/"><span>שישי</span><span>08:00 – 14:00</span></a></li>
+            <li><a href="/"><span>שבת</span><span>סגור</span></a></li>
+          </ul>
+          <div class="footer-badge">
+            <i class="fas fa-water"></i>
+            <span>חוויה ימית מושלמת</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="footer-bottom">
+    <div class="footer-container footer-bottom-inner">
+      <p class="footer-copy">© 2026 גלוש על הגל. כל הזכויות שמורות.</p>
+      <div class="footer-legal">
+        <a href="/privacy">מדיניות פרטיות</a>
+        <span class="legal-sep">|</span>
+        <a href="/terms">תנאי שימוש</a><span class="separator">|</span>
+            <a href="/return-policy" aria-label="מדיניות החזרות">
+              מדיניות החזרות
+            </a>
+        <span class="legal-sep">|</span>
+        <a href="/accessibility">נגישות</a>
+        <span class="legal-sep">|</span>
+        <a href="https://zappy5.com" target="_blank" class="zappy-attribution">נוצר באמצעות Zappy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+  
+  
+  
+  <div data-integration="accessibility:toolbar"></div>
+
+    <script src="/script.js"></script>
+
+    <script id="zappy-mobile-submenu-script">
+    (function() {
+      function initMobileSubmenuToggles() {
+        if (window.innerWidth > 768) {
+          document.querySelectorAll('.mobile-submenu-toggle').forEach(function(btn) { btn.remove(); });
+          document.querySelectorAll('.sub-menu.mobile-expanded').forEach(function(menu) { menu.classList.remove('mobile-expanded'); });
+          return;
+        }
+        var items = document.querySelectorAll('.nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu)');
+        items.forEach(function(li) {
+          if (li.querySelector('.mobile-submenu-toggle')) return;
+          var submenu = li.querySelector('.sub-menu');
+          var parentLink = li.querySelector(':scope > a');
+          if (!submenu || !parentLink) return;
+          var toggleBtn = document.createElement('button');
+          toggleBtn.className = 'mobile-submenu-toggle';
+          toggleBtn.setAttribute('aria-label', 'Toggle submenu');
+          toggleBtn.setAttribute('type', 'button');
+          parentLink.insertAdjacentElement('afterend', toggleBtn);
+          toggleBtn.addEventListener('click', function(e) {
+            e.preventDefault(); e.stopPropagation();
+            document.querySelectorAll('.sub-menu.mobile-expanded').forEach(function(menu) {
+              if (menu !== submenu) { menu.classList.remove('mobile-expanded'); var t = menu.parentElement.querySelector('.mobile-submenu-toggle'); if(t) t.classList.remove('expanded'); }
+            });
+            submenu.classList.toggle('mobile-expanded');
+            toggleBtn.classList.toggle('expanded');
+          });
+        });
+      }
+      if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initMobileSubmenuToggles); }
+      else { initMobileSubmenuToggles(); }
+      var resizeTimer; window.addEventListener('resize', function() { clearTimeout(resizeTimer); resizeTimer = setTimeout(initMobileSubmenuToggles, 250); });
+      // Re-initialize when mobile menu becomes visible (MutationObserver)
+      var observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+          if (mutation.type === 'attributes') {
+            var target = mutation.target;
+            if (target.classList && (target.classList.contains('active') || target.classList.contains('open'))) {
+              setTimeout(initMobileSubmenuToggles, 100);
+            }
+          }
+        });
+      });
+      setTimeout(function() {
+        document.querySelectorAll('.mobile-menu, .nav-menu, #navMenu, nav').forEach(function(menu) {
+          observer.observe(menu, { attributes: true, attributeFilter: ['class', 'style'] });
+        });
+      }, 500);
+    })();
+    </script>
+
+    <script id="zappy-navbar-scroll-effect">
+    (function(){
+      var nb=document.querySelector('nav.navbar,.navbar:not(.zappy-catalog-menu)');
+      var cm=document.querySelector('.zappy-catalog-menu,#zappy-catalog-menu');
+      if(!nb)return;
+      var fb='rgba(247,251,255,0.85)';
+      var th=60;
+      var rs=getComputedStyle(document.documentElement);
+      var td=rs.getPropertyValue('--text-dark').trim()||'#1a1a1a';
+      var tl=rs.getPropertyValue('--text-light').trim()||'#ffffff';
+      var st=true?td:tl;
+      nb.style.transition='background 0.3s ease,backdrop-filter 0.3s ease,-webkit-backdrop-filter 0.3s ease,box-shadow 0.3s ease';
+      if(cm)cm.style.transition='background 0.3s ease,backdrop-filter 0.3s ease,-webkit-backdrop-filter 0.3s ease';
+      var neSel='a,.navbar-brand,.navbar-brand a,.dropdown-toggle,.mobile-toggle,.phone-header-btn,.mobile-hamburger-btn,.mobile-close-btn,.mobile-submenu-toggle,.nav-link';
+      var skipCls=['cart-link','login-link','nav-search-toggle','search-toggle'];
+      function sTC(c,clr){var els=c.querySelectorAll(neSel);for(var i=0;i<els.length;i++){var sk=false;if(els[i].closest('.sub-menu')||els[i].closest('.dropdown-menu')){sk=true;}for(var j=0;j<skipCls.length;j++){if(els[i].classList.contains(skipCls[j])){sk=true;break;}}if(!sk)els[i].style.setProperty('color',clr,'important');}}
+      function cTC(c){var els=c.querySelectorAll(neSel);for(var i=0;i<els.length;i++){if(els[i].closest('.sub-menu')||els[i].closest('.dropdown-menu'))continue;els[i].style.removeProperty('color');}}
+      function applyScrolled(){
+        nb.classList.add('scrolled');
+        if(window.innerWidth>768){
+          nb.style.setProperty('--frosted-text',st);
+          nb.style.setProperty('background-image','none','important');
+          nb.style.setProperty('background-color',fb,'important');
+          nb.style.backdropFilter='blur(12px)';nb.style.webkitBackdropFilter='blur(12px)';nb.style.boxShadow='0 2px 16px rgba(0,0,0,0.12)';
+          sTC(nb,st);
+        }
+        if(cm){cm.classList.add('scrolled');if(window.innerWidth>768){cm.style.setProperty('background',fb,'important');cm.style.setProperty('backdrop-filter','blur(12px)','important');cm.style.setProperty('-webkit-backdrop-filter','blur(12px)','important');sTC(cm,st);}}
+      }
+      function onS(){
+        if(window._zappyNavNoDarkHero) return;
+        if(window.innerWidth<=768){nb.classList.remove('scrolled');cTC(nb);if(cm){cm.classList.remove('scrolled');cTC(cm);}return;}
+        var y=window.scrollY||window.pageYOffset;
+        if(y>th){
+          nb.classList.add('scrolled');nb.style.setProperty('background-color',fb,'important');nb.style.setProperty('background-image','none','important');
+          nb.style.setProperty('--frosted-text',st);nb.style.backdropFilter='blur(12px)';nb.style.webkitBackdropFilter='blur(12px)';nb.style.boxShadow='0 2px 16px rgba(0,0,0,0.12)';
+          sTC(nb,st);
+          if(cm){cm.classList.add('scrolled');cm.style.setProperty('background',fb,'important');cm.style.setProperty('backdrop-filter','blur(12px)','important');cm.style.setProperty('-webkit-backdrop-filter','blur(12px)','important');sTC(cm,st);}
+        }else{
+          nb.classList.remove('scrolled');nb.style.setProperty('background-color','transparent','important');nb.style.removeProperty('background-image');
+          nb.style.removeProperty('--frosted-text');nb.style.backdropFilter='none';nb.style.webkitBackdropFilter='none';nb.style.boxShadow='none';
+          cTC(nb);
+          if(cm){cm.classList.remove('scrolled');cm.style.setProperty('background','transparent','important');cm.style.setProperty('backdrop-filter','none','important');cm.style.setProperty('-webkit-backdrop-filter','none','important');cTC(cm);}
+        }
+      }
+      function sLum(rv,gv,bv){rv/=255;gv/=255;bv/=255;rv=rv<=0.03928?rv/12.92:Math.pow((rv+0.055)/1.055,2.4);gv=gv<=0.03928?gv/12.92:Math.pow((gv+0.055)/1.055,2.4);bv=bv<=0.03928?bv/12.92:Math.pow((bv+0.055)/1.055,2.4);return 0.2126*rv+0.7152*gv+0.0722*bv;}
+      window.addEventListener('scroll',onS,{passive:true});
+      window.addEventListener('resize',onS,{passive:true});
+      onS();
+      var heroEl=document.querySelector('section[class*="hero"],[data-hero-type],main>section:first-child');
+      var hasDH=false;
+      if(heroEl){var hCs=getComputedStyle(heroEl);var hBI=hCs.backgroundImage;if(hBI&&hBI!=='none'){if(hBI.indexOf('url(')!==-1){var hM2=hCs.backgroundColor.match(/\d+/g);if(hM2&&hM2.length>=3){hasDH=sLum(parseInt(hM2[0]),parseInt(hM2[1]),parseInt(hM2[2]))<0.4;}else{hasDH=true;}}else if(hBI.indexOf('gradient')!==-1){var cM=hBI.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/g);if(cM&&cM.length>0){var tLm=0;for(var ci=0;ci<cM.length;ci++){var pts=cM[ci].match(/\d+/g);tLm+=sLum(parseInt(pts[0]),parseInt(pts[1]),parseInt(pts[2]));}hasDH=(tLm/cM.length)<0.4;}else{hasDH=true;}}else{hasDH=true;}}else{var hM=hCs.backgroundColor.match(/\d+/g);if(hM&&hM.length>=3){hasDH=sLum(parseInt(hM[0]),parseInt(hM[1]),parseInt(hM[2]))<0.4;}}}
+      if(!hasDH){window.removeEventListener('scroll',onS);window.removeEventListener('resize',onS);applyScrolled();window._zappyNavNoDarkHero=true;}
+    })();
+    </script>
+</body>
+</html>
